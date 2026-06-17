@@ -1,11 +1,13 @@
 # clarity-in-complexity
 
-Single-page Website von Thomas Nüesch zu **«Die Konzepte hinter den Dimensionen»** –
-den theoretischen Modellen hinter dem **AI Viability Canvas** (CAS «KI und Organisation», IOV/ZHAW).
+Statische Website von Thomas Nüesch – zwei eigenständige Seiten, jede ohne Build
+und ohne Abhängigkeiten (ausser Google Fonts). Im Browser öffnen.
 
-Die Seite strukturiert die Bewertung von KI-Vorhaben entlang acht Betrachtungsdimensionen
-(A–G + Synthese), jede mit eigenem theoretischem Fundament und einem Praxisbezug
-(WigaSoft AG), integriert über das Viabilitätsverständnis (Lebens- und Entwicklungsfähigkeit).
+- **`index.html`** — Landingpage **«Clarity in Complexity»**: KI als Denkpartner
+  für Organisationen (Strukturierung · Spiegelung · Resonanz).
+- **`konzepte.html`** — **«Die Konzepte hinter den Dimensionen»**: die theoretischen
+  Modelle hinter dem AI Viability Canvas (CAS «KI und Organisation», IOV/ZHAW),
+  strukturiert entlang der Dimensionen A–G + Viabilitäts-Synthese, mit Praxisbezug
+  (WigaSoft AG).
 
-`index.html` ist eigenständig (kein Build, keine Abhängigkeiten ausser Google Fonts).
-Im Browser öffnen.
+Die beiden Seiten sind bewusst getrennt und nicht miteinander verlinkt.
