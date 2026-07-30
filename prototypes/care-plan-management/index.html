@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX-Prototyp | Pflegeplanung (care-plan-management) — WiCare Now</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #172733;
+    --paper: #f4f6f7;
+    --panel: #ffffff;
+    --line: #dfe5e8;
+    --primary: #0f6e63;
+    --primary-light: #12897b;
+    --primary-bg: #e7f3f1;
+    --amber: #a5690a;
+    --amber-bg: #fbf0dd;
+    --red: #b23b3b;
+    --red-bg: #fceeee;
+    --muted: #63737e;
+    --gold: #a5690a;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  a { color: inherit; }
+
+  .disclaimer {
+    background: #1c2e3a;
+    color: #c9d6dc;
+    font-size: 11.5px;
+    padding: 7px 20px;
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+
+  .disclaimer strong { color: #fff; }
+
+  header.app {
+    background: #0d2230;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand-name { font-weight: 600; font-size: 16px; }
+  .brand-module { font-size: 12px; color: #9fb4bf; }
+
+  .resident-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .resident-id { font-size: 12px; color: #9fb4bf; }
+  .resident-name { font-weight: 600; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .badge-draft { background: var(--amber-bg); color: var(--amber); }
+  .badge-released { background: var(--primary-bg); color: var(--primary); }
+  .badge-archived { background: #e6e6e6; color: #666; }
+
+  .btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--primary-light); }
+  .btn.secondary { background: #fff; color: var(--primary); }
+  .btn.secondary:hover { background: var(--primary-bg); }
+  .btn.ghost { background: transparent; color: #cfe0e5; border-color: #38505c; }
+  .btn.ghost:hover { background: #16333f; }
+  .btn.small { padding: 5px 10px; font-size: 11.5px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.danger { border-color: var(--red); background: var(--red); }
+
+  nav.tabs {
+    display: flex;
+    gap: 2px;
+    padding: 0 24px;
+    background: #0d2230;
+  }
+
+  .tab {
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9fb4bf;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab.active {
+    color: #fff;
+    border-bottom-color: var(--primary-light);
+    background: rgba(255,255,255,0.04);
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  .hint-banner {
+    background: var(--amber-bg);
+    border: 1px solid #eddcb5;
+    color: #6e4c0e;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .panel-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .source-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 700;
+  }
+
+  .panel-body { padding: 16px 18px; }
+
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+
+  .pes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0 4px;
+  }
+
+  .pes-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .pes-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .subsection-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 16px 0 8px;
+  }
+
+  .goal-card, .intervention-card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fbfcfc;
+  }
+
+  .goal-head, .intervention-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .goal-title, .intervention-title { font-weight: 600; font-size: 13px; }
+
+  .noc-scale {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .noc-dot {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+    background: #fff;
+  }
+
+  .noc-dot.baseline { border-color: var(--amber); color: var(--amber); }
+  .noc-dot.current { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .noc-dot.target { border-color: var(--primary); color: var(--primary); border-style: dashed; }
+
+  .noc-legend { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+  .row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .status-chip {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .status-aktiv { background: var(--primary-bg); color: var(--primary); }
+  .status-sistiert { background: #e6e6e6; color: #666; }
+  .status-erreicht { background: var(--primary-bg); color: var(--primary); }
+  .status-nicht-erreicht { background: var(--red-bg); color: var(--red); }
+
+  .add-row { margin-top: 10px; }
+
+  form.inline-form {
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 14px;
+    margin-top: 10px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .form-row { display: grid; gap: 4px; }
+  .form-row label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .form-row input, .form-row select, .form-row textarea {
+    font: inherit; font-size: 13px;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #fff;
+  }
+  .form-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+
+  .catalog-search { position: relative; }
+  .catalog-results {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-top: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    background: #fff;
+  }
+  .catalog-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .catalog-item:last-child { border-bottom: none; }
+  .catalog-item:hover { background: var(--primary-bg); }
+  .catalog-item .code { color: var(--primary); font-weight: 700; margin-right: 6px; }
+
+  .snapshot-note {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .cap-list { display: grid; gap: 8px; }
+  .cap-item {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+  }
+  .cap-item.used { opacity: 0.55; }
+  .cap-title { font-weight: 600; font-size: 12.5px; }
+  .cap-meta { font-size: 11px; color: var(--muted); }
+
+  .disabled-card {
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 12px;
+    background: #f7f8f8;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .op-note { color: var(--amber); font-weight: 600; }
+
+  /* Sammel-Evaluation */
+  .eval-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  .eval-row.overdue { border-color: #e9b9b9; background: var(--red-bg); }
+  .eval-row.due-soon { border-color: #ecd8ac; background: var(--amber-bg); }
+
+  .eval-due { font-size: 11px; font-weight: 700; }
+  .eval-due.overdue-text { color: var(--red); }
+  .eval-due.soon-text { color: var(--amber); }
+  .eval-due.ok-text { color: var(--muted); }
+
+  .eval-detail {
+    grid-column: 1 / -1;
+  }
+
+  .history-list { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .history-item { padding: 4px 0; border-top: 1px dotted var(--line); }
+
+  /* Schicht-Leseansicht */
+  .shift-filter { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .shift-btn {
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 8px 16px; border-radius: 20px;
+    border: 1px solid var(--line); background: #fff; cursor: pointer;
+  }
+  .shift-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .shift-group { margin-bottom: 18px; }
+  .shift-group-title {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    padding-bottom: 6px; border-bottom: 2px solid var(--primary);
+    margin-bottom: 10px;
+  }
+
+  .shift-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .shift-check {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    border: 2px solid var(--line);
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #fff;
+  }
+  .shift-check.checked { background: var(--primary); border-color: var(--primary); }
+
+  .shift-card-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+  .shift-card-sub { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .shift-card-hint { font-size: 12px; color: var(--ink); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  details.op-panel { margin-top: 22px; }
+  details.op-panel summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 8px 0;
+  }
+  .op-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+  .op-table th, .op-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .op-table th { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 10px; }
+
+  footer.app {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 28px 20px 40px;
+  }
+
+  @media (max-width: 720px) {
+    .pes-grid, .form-grid2 { grid-template-columns: 1fr; }
+    header.app { flex-direction: column; align-items: flex-start; }
+    nav.tabs { overflow-x: auto; }
+    .eval-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="disclaimer">
+  <strong>UX-Prototyp</strong> · care-plan-management · ausschliesslich synthetische Beispieldaten · keine Anbindung an Produktivsysteme (RAISoft, NIC/NOC-Lizenz) · Grundlage: Fachspezifikation v0.1, §9 «UX-Prototyp der drei Kernansichten»
+</div>
+
+<header class="app">
+  <div class="brand">
+    <span class="brand-name">WiCare Now</span>
+    <span class="brand-module">Pflegeplanung — Prototyp</span>
+  </div>
+  <div class="resident-bar">
+    <div>
+      <span class="resident-name" id="residentName"></span>
+      <span class="resident-id" id="residentId"></span>
+    </div>
+    <span class="badge" id="planStatusBadge"></span>
+    <button class="btn ghost small" id="releaseBtn"></button>
+    <button class="btn ghost small" id="simulateReassessment">Reassessment simulieren</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab" data-tab="plan">1 · Planbearbeitung</button>
+  <button class="tab" data-tab="eval">2 · Sammel-Evaluation</button>
+  <button class="tab" data-tab="shift">3 · Schicht-Leseansicht</button>
+</nav>
+
+<main id="app"></main>
+
+<footer class="app">
+  Synthetisches Dossier «Frau E. Muster» (fiktiv) · Prototyp dient der fachlichen Validierung der Kernansichten vor Detailumsetzung Block C/D · Stand 30.07.2026
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------
+   SYNTHETISCHE KATALOGE (NIC / NOC / RAI-CAP / kundeneigener Problemkatalog)
+   Rein fiktiv — keine realen Lizenzinhalte. Dient nur der Prototyp-Demo.
+--------------------------------------------------------------------- */
+
+const NIC_CATALOG = [
+  { code: "NIC-6490", version: "Demo-Katalog v0", title: "Sturzprävention",
+    definition: "Massnahmen zur Reduktion des Sturzrisikos einer Person.",
+    activities: [
+      "Hindernisse und Stolperfallen im Zimmer entfernen",
+      "Rutschfeste Schuhe / Antirutschsocken sicherstellen",
+      "Nachtlicht im Zimmer und auf dem Weg zur Toilette installieren",
+      "Mobilitätshilfsmittel in Griffnähe platzieren",
+      "Bettniveau auf niedrigster Position belassen"
+    ]},
+  { code: "NIC-1400", version: "Demo-Katalog v0", title: "Schmerzmanagement",
+    definition: "Linderung von Schmerz oder Reduktion des Schmerzniveaus auf ein für die Person akzeptables Mass.",
+    activities: [
+      "Umfassende Schmerzerfassung (Ort, Dauer, Intensität, auslösende Faktoren)",
+      "Nonverbale Schmerzhinweise beobachten",
+      "Nicht-medikamentöse Massnahmen anbieten (Lagerung, Wärme/Kälte)",
+      "Wirkung verordneter Analgesie dokumentieren"
+    ]},
+  { code: "NIC-6486", version: "Demo-Katalog v0", title: "Sicherung der Umgebung",
+    definition: "Überwachung und Anpassung der physischen Umgebung zur Förderung der Sicherheit.",
+    activities: [
+      "Zimmer auf Gefahrenquellen prüfen",
+      "Rufsystem in Reichweite platzieren",
+      "Regelmässige Rundgänge gemäss Stationsstandard"
+    ]}
+];
+
+const NOC_CATALOG = [
+  { code: "NOC-1912", version: "Demo-Katalog v0", title: "Sturzrisikokontrolle",
+    anchors: { 1: "Nie gezeigt", 2: "Selten gezeigt", 3: "Manchmal gezeigt", 4: "Häufig gezeigt", 5: "Konstant gezeigt" },
+    indicators: ["Erkennt eigenes Sturzrisiko", "Nutzt Hilfsmittel korrekt", "Passt Verhalten an Risiko an"] },
+  { code: "NOC-2102", version: "Demo-Katalog v0", title: "Schmerzausmass",
+    anchors: { 1: "Schwer", 2: "Erheblich", 3: "Mässig", 4: "Leicht", 5: "Keines" },
+    indicators: ["Berichteter Schmerz", "Gesichtsausdruck", "Beeinträchtigung der Aktivität"] }
+];
+
+const PROBLEM_CATALOG = [
+  { code: "PRB-014", version: "Kundenkatalog v1", title: "Sturzrisiko" },
+  { code: "PRB-021", version: "Kundenkatalog v1", title: "Akuter Schmerz" },
+  { code: "PRB-033", version: "Kundenkatalog v1", title: "Beeinträchtigte Hautintegrität, Risiko" },
+  { code: "PRB-045", version: "Kundenkatalog v1", title: "Soziale Isolation" }
+];
+
+const RAI_CAPS = [
+  { id: "cap-1", title: "Sturzrisiko", text: "CAP ausgelöst: erhöhtes Sturzrisiko aufgrund Gangunsicherheit und Sedativa-Einnahme.", date: "10.07.2026", used: true },
+  { id: "cap-2", title: "Kognitive Funktion", text: "CAP ausgelöst: Hinweise auf beginnende kognitive Einschränkung, weitere Abklärung empfohlen.", date: "10.07.2026", used: false },
+  { id: "cap-3", title: "Ernährungsstatus", text: "CAP ausgelöst: ungewollter Gewichtsverlust in den letzten 90 Tagen.", date: "10.07.2026", used: false }
+];
+
+const EPA_AC_AVAILABLE = false; // OP-02b: Integrationsweg offen -> im Prototyp deaktiviert (analog PP-013 AK... graceful hide)
+
+/* ---------------------------------------------------------------------
+   ZUSTAND (in-memory, rein clientseitig — kein Backend)
+--------------------------------------------------------------------- */
+
+const today = new Date(2026, 6, 30); // 30.07.2026, fix für den Prototyp
+
+function fmt(d) {
+  return d.toLocaleDateString("de-CH");
+}
+function addDays(d, n) {
+  const r = new Date(d);
+  r.setDate(r.getDate() + n);
+  return r;
+}
+function daysBetween(a, b) {
+  return Math.round((b - a) / 86400000);
+}
+
+let seq = 100;
+function nextId() { return ++seq; }
+
+const state = {
+  resident: { name: "Erika Muster (synthetisch)", dossierId: "DOS-00931" },
+  plan: {
+    status: "Entwurf", // Entwurf | Freigegeben | Archiviert
+    releasedBy: null,
+    releasedAt: null,
+    reassessmentHint: false,
+    problems: [
+      {
+        id: nextId(),
+        title: "Sturzrisiko",
+        source: "RAI_CAP",
+        sourceRef: "RAI-LTCF CAP #1, Ergebnis vom 10.07.2026",
+        pes: {
+          p: "Erhöhtes Sturzrisiko",
+          e: "Gangunsicherheit, sedierende Medikation, zwei Stürze in 3 Monaten",
+          s: "Bewohnerin äussert Unsicherheit beim Aufstehen"
+        },
+        status: "aktiv",
+        sequence: 1,
+        goals: [
+          {
+            id: nextId(),
+            text: "Bewohnerin stürzt in den nächsten 30 Tagen nicht.",
+            targetDate: addDays(today, 30),
+            type: "Nahziel",
+            nocRef: { code: "NOC-1912", version: "Demo-Katalog v0", title: "Sturzrisikokontrolle",
+              anchors: { 1: "Nie gezeigt", 2: "Selten gezeigt", 3: "Manchmal gezeigt", 4: "Häufig gezeigt", 5: "Konstant gezeigt" } },
+            baseline: 2,
+            target: 4,
+            current: 2,
+            intervalDays: 14,
+            lastEvalDate: addDays(today, -13),
+            status: "aktiv",
+            history: [
+              { date: addDays(today, -13), value: 2, result: "teilweise erreicht", decision: "fortführen", note: "Ausgangsbewertung bei Planerstellung." }
+            ]
+          }
+        ],
+        interventions: [
+          {
+            id: nextId(),
+            title: "Sturzprävention",
+            details: "Hindernisse entfernen, Antirutschsocken, Nachtlicht, Mobilitätshilfe in Reichweite.",
+            frequencyType: "Schichtbezug",
+            shifts: ["Früh", "Spät", "Nacht"],
+            qualification: "FaGe / Pflegefachperson",
+            begin: addDays(today, -13),
+            end: null,
+            nicRef: { code: "NIC-6490", version: "Demo-Katalog v0", title: "Sturzprävention" },
+            status: "aktiv"
+          }
+        ]
+      },
+      {
+        id: nextId(),
+        title: "Akuter Schmerz (Knie rechts)",
+        source: "NONE",
+        sourceRef: null,
+        pes: {
+          p: "Akuter Schmerz",
+          e: "Degenerative Veränderung Kniegelenk rechts",
+          s: "NRS 5/10 bei Mobilisation, Schonhaltung"
+        },
+        status: "aktiv",
+        sequence: 2,
+        goals: [
+          {
+            id: nextId(),
+            text: "Schmerz bei Mobilisation reduziert sich auf NRS ≤ 2/10.",
+            targetDate: addDays(today, 21),
+            type: "Nahziel",
+            nocRef: { code: "NOC-2102", version: "Demo-Katalog v0", title: "Schmerzausmass",
+              anchors: { 1: "Schwer", 2: "Erheblich", 3: "Mässig", 4: "Leicht", 5: "Keines" } },
+            baseline: 2,
+            target: 4,
+            current: 3,
+            intervalDays: 7,
+            lastEvalDate: addDays(today, -9),
+            status: "aktiv",
+            history: [
+              { date: addDays(today, -9), value: 2, result: "nicht erreicht", decision: "anpassen", note: "Analgesie angepasst, Verlauf engmaschiger evaluieren." },
+              { date: addDays(today, -2), value: 3, result: "teilweise erreicht", decision: "fortführen", note: "Leichte Besserung nach Anpassung." }
+            ]
+          }
+        ],
+        interventions: [
+          {
+            id: nextId(),
+            title: "Schmerzmanagement",
+            details: "Schmerzerfassung vor/nach Mobilisation, Wärmeanwendung anbieten, Wirkung Analgesie dokumentieren.",
+            frequencyType: "n-mal pro Tag",
+            timesPerDay: 3,
+            shifts: ["Früh", "Spät"],
+            qualification: "Pflegefachperson",
+            begin: addDays(today, -9),
+            end: null,
+            nicRef: { code: "NIC-1400", version: "Demo-Katalog v0", title: "Schmerzmanagement" },
+            status: "aktiv"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+/* ---------------------------------------------------------------------
+   HILFSFUNKTIONEN Fälligkeit
+--------------------------------------------------------------------- */
+
+function nextDue(goal) {
+  return addDays(goal.lastEvalDate, goal.intervalDays);
+}
+function dueState(goal) {
+  const due = nextDue(goal);
+  const diff = daysBetween(today, due);
+  if (diff < 0) return "overdue";
+  if (diff <= 3) return "due-soon";
+  return "ok";
+}
+
+/* ---------------------------------------------------------------------
+   TAB-STEUERUNG
+--------------------------------------------------------------------- */
+
+let activeTab = "plan";
+const tabButtons = document.querySelectorAll(".tab");
+tabButtons.forEach(btn => btn.addEventListener("click", () => {
+  activeTab = btn.dataset.tab;
+  render();
+}));
+
+document.getElementById("releaseBtn").addEventListener("click", () => {
+  if (state.plan.status === "Entwurf") {
+    state.plan.status = "Freigegeben";
+    state.plan.releasedBy = "S. Keller (dipl. Pflegefachfrau HF)";
+    state.plan.releasedAt = today;
+  } else if (state.plan.status === "Freigegeben") {
+    if (confirm("Pflegeplan archivieren? Der Plan wird danach schreibgeschützt (Prototyp-Simulation).")) {
+      state.plan.status = "Archiviert";
+    }
+  }
+  render();
+});
+
+document.getElementById("simulateReassessment").addEventListener("click", () => {
+  state.plan.reassessmentHint = !state.plan.reassessmentHint;
+  render();
+});
+
+/* ---------------------------------------------------------------------
+   RENDER: HEADER
+--------------------------------------------------------------------- */
+
+function renderHeader() {
+  document.getElementById("residentName").textContent = state.resident.name;
+  document.getElementById("residentId").textContent = " · Dossier " + state.resident.dossierId;
+
+  const badge = document.getElementById("planStatusBadge");
+  badge.textContent = state.plan.status;
+  badge.className = "badge " + (
+    state.plan.status === "Entwurf" ? "badge-draft" :
+    state.plan.status === "Freigegeben" ? "badge-released" : "badge-archived"
+  );
+
+  const relBtn = document.getElementById("releaseBtn");
+  if (state.plan.status === "Entwurf") {
+    relBtn.textContent = "Visieren / Freigeben";
+    relBtn.disabled = false;
+  } else if (state.plan.status === "Freigegeben") {
+    relBtn.textContent = "Archivieren";
+    relBtn.disabled = false;
+  } else {
+    relBtn.textContent = "Archiviert (read-only)";
+    relBtn.disabled = true;
+  }
+
+  tabButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+}
+
+/* ---------------------------------------------------------------------
+   RENDER: ANSICHT 1 — PLANBEARBEITUNG
+--------------------------------------------------------------------- */
+
+let openForms = {}; // z.B. { "addProblem": true, "addGoal-123": true }
+
+function renderPlanView() {
+  const el = document.createElement("div");
+  const readOnly = state.plan.status === "Archiviert";
+
+  if (state.plan.reassessmentHint) {
+    const banner = document.createElement("div");
+    banner.className = "hint-banner";
+    banner.innerHTML = `<span>⚠ Neues RAI-LTCF-Assessment (Reassessment) seit letzter Evaluation vorhanden — Plan prüfen. <span class="small muted">(PP-041 AK3 · Erkennung Pull-basiert, OP-06 offen)</span></span>`;
+    el.appendChild(banner);
+  }
+
+  state.plan.problems.forEach(problem => {
+    el.appendChild(renderProblemPanel(problem, readOnly));
+  });
+
+  if (!readOnly) {
+    el.appendChild(renderAddProblemPanel());
+  }
+
+  el.appendChild(renderEpaAcCard());
+  el.appendChild(renderOpNotesPlan());
+
+  return el;
+}
+
+function renderProblemPanel(problem, readOnly) {
+  const panel = document.createElement("div");
+  panel.className = "panel";
+
+  const head = document.createElement("div");
+  head.className = "panel-head";
+  head.innerHTML = `
+    <div>
+      <span class="panel-title">${problem.title}</span>
+      ${problem.source !== "NONE" ? `<span class="source-tag">${problem.source === "RAI_CAP" ? "aus RAI-CAP" : "aus Katalog"}</span>` : ""}
+      <span class="status-chip status-${problem.status}">${problem.status}</span>
+    </div>
+  `;
+  panel.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "panel-body";
+
+  if (problem.sourceRef) {
+    const src = document.createElement("div");
+    src.className = "small muted";
+    src.style.marginBottom = "8px";
+    src.textContent = "Quelle: " + problem.sourceRef + " (read-only-Referenz, kein Rückschreiben)";
+    body.appendChild(src);
+  }
+
+  const pesGrid = document.createElement("div");
+  pesGrid.className = "pes-grid";
+  pesGrid.innerHTML = `
+    <div class="pes-item"><div class="pes-label">Problem (P)</div>${problem.pes.p}</div>
+    <div class="pes-item"><div class="pes-label">Einflussfaktoren (E)</div>${problem.pes.e}</div>
+    <div class="pes-item"><div class="pes-label">Symptome (S)</div>${problem.pes.s}</div>
+  `;
+  body.appendChild(pesGrid);
+
+  // Ziele
+  const goalsLabel = document.createElement("div");
+  goalsLabel.className = "subsection-label";
+  goalsLabel.textContent = `Ziele (${problem.goals.length})`;
+  body.appendChild(goalsLabel);
+  problem.goals.forEach(goal => body.appendChild(renderGoalCard(goal, readOnly)));
+  if (!readOnly) body.appendChild(renderAddGoalRow(problem));
+
+  // Massnahmen
+  const intLabel = document.createElement("div");
+  intLabel.className = "subsection-label";
+  intLabel.textContent = `Massnahmen (${problem.interventions.length})`;
+  body.appendChild(intLabel);
+  problem.interventions.forEach(iv => body.appendChild(renderInterventionCard(iv, readOnly)));
+  if (!readOnly) body.appendChild(renderAddInterventionRow(problem));
+
+  panel.appendChild(body);
+  return panel;
+}
+
+function renderGoalCard(goal, readOnly) {
+  const card = document.createElement("div");
+  card.className = "goal-card";
+  const nocLabel = goal.nocRef ? `${goal.nocRef.code} ${goal.nocRef.title}` : null;
+
+  card.innerHTML = `
+    <div class="goal-head">
+      <div>
+        <div class="goal-title">${goal.text}</div>
+        <div class="small muted">Zieldatum ${fmt(goal.targetDate)} · ${goal.type}</div>
+      </div>
+      <span class="status-chip status-${goal.status}">${goal.status}</span>
+    </div>
+    ${nocLabel ? `
+      <div class="small" style="margin-top:8px;"><strong>${nocLabel}</strong></div>
+      <div class="noc-scale">
+        ${[1,2,3,4,5].map(v => `<div class="noc-dot ${v===goal.baseline?'baseline':''} ${v===goal.current?'current':''} ${v===goal.target && v!==goal.current?'target':''}">${v}</div>`).join("")}
+      </div>
+      <div class="noc-legend">Ausgang: ${goal.baseline} · Aktuell: ${goal.current} · Ziel: ${goal.target} — Skala: ${goal.nocRef.title}
+      <div class="snapshot-note">Snapshot bei Übernahme gespeichert (Code, Bezeichnung, Katalogversion ${goal.nocRef.version}) — spätere Katalog-Updates ändern diesen Wert nicht.</div>
+      </div>
+    ` : `<div class="small muted" style="margin-top:6px;">Kein NOC-Bezug — freie Zielformulierung.</div>`}
+  `;
+  return card;
+}
+
+function renderInterventionCard(iv, readOnly) {
+  const card = document.createElement("div");
+  card.className = "intervention-card";
+  const freq = iv.frequencyType === "Schichtbezug"
+    ? "Schicht: " + iv.shifts.join(", ")
+    : iv.frequencyType === "n-mal pro Tag"
+      ? `${iv.timesPerDay}× täglich (${iv.shifts.join(", ")})`
+      : iv.frequencyType;
+
+  card.innerHTML = `
+    <div class="intervention-head">
+      <div>
+        <div class="intervention-title">${iv.title} ${iv.nicRef ? `<span class="source-tag">${iv.nicRef.code}</span>` : ""}</div>
+        <div class="small muted">${freq} · Verantwortlich: ${iv.qualification} · seit ${fmt(iv.begin)}</div>
+      </div>
+      <span class="status-chip status-${iv.status}">${iv.status}</span>
+    </div>
+    <div class="small" style="margin-top:8px;">${iv.details}</div>
+    ${iv.nicRef ? `<div class="snapshot-note">NIC-Snapshot: ${iv.nicRef.title}, Katalogversion ${iv.nicRef.version}.</div>` : ""}
+  `;
+  return card;
+}
+
+function renderAddProblemPanel() {
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  const isOpen = openForms["addProblem"];
+
+  const head = document.createElement("div");
+  head.className = "panel-head";
+  head.innerHTML = `<span class="panel-title">+ Problem hinzufügen</span>`;
+  const toggleBtn = document.createElement("button");
+  toggleBtn.className = "btn small secondary";
+  toggleBtn.textContent = isOpen ? "Schliessen" : "Öffnen";
+  toggleBtn.onclick = () => { openForms["addProblem"] = !isOpen; render(); };
+  head.appendChild(toggleBtn);
+  panel.appendChild(head);
+
+  if (isOpen) {
+    const body = document.createElement("div");
+    body.className = "panel-body";
+
+    // RAI-CAP Übernahme
+    const capLabel = document.createElement("div");
+    capLabel.className = "subsection-label";
+    capLabel.textContent = "Aus ausgelösten RAI-LTCF-CAPs übernehmen (aktuellstes Assessment, 10.07.2026)";
+    body.appendChild(capLabel);
+
+    const capList = document.createElement("div");
+    capList.className = "cap-list";
+    RAI_CAPS.forEach(cap => {
+      const item = document.createElement("div");
+      item.className = "cap-item" + (cap.used ? " used" : "");
+      item.innerHTML = `
+        <div>
+          <div class="cap-title">${cap.title}</div>
+          <div class="cap-meta">${cap.text}</div>
+        </div>
+      `;
+      const btn = document.createElement("button");
+      btn.className = "btn small secondary";
+      if (cap.used) { btn.textContent = "Im Plan vorhanden"; btn.disabled = true; }
+      else { btn.textContent = "Übernehmen"; btn.onclick = () => addProblemFromCap(cap); }
+      item.appendChild(btn);
+      capList.appendChild(item);
+    });
+    body.appendChild(capList);
+
+    // Freitext / Katalog
+    const freeLabel = document.createElement("div");
+    freeLabel.className = "subsection-label";
+    freeLabel.textContent = "Oder frei erfassen bzw. aus Katalog wählen";
+    body.appendChild(freeLabel);
+
+    const form = document.createElement("form");
+    form.className = "inline-form";
+    form.innerHTML = `
+      <div class="form-row">
+        <label>Katalogsuche (kundeneigener Problemkatalog, min. 2 Zeichen)</label>
+        <input type="text" id="problemCatalogSearch" placeholder="z. B. Sturz, Schmerz, Haut …">
+        <div class="catalog-results" id="problemCatalogResults" style="display:none;"></div>
+      </div>
+      <div class="form-row">
+        <label>Titel *</label>
+        <input type="text" id="newProblemTitle" required>
+      </div>
+      <div class="form-grid2">
+        <div class="form-row"><label>Einflussfaktoren (E)</label><input type="text" id="newProblemE"></div>
+        <div class="form-row"><label>Symptome (S)</label><input type="text" id="newProblemS"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn secondary small" id="cancelAddProblem">Abbrechen</button>
+        <button type="submit" class="btn small">Problem speichern</button>
+      </div>
+    `;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const title = form.querySelector("#newProblemTitle").value.trim();
+      if (!title) return;
+      addFreetextProblem(title, form.querySelector("#newProblemE").value, form.querySelector("#newProblemS").value);
+    });
+    form.querySelector("#cancelAddProblem").onclick = () => { openForms["addProblem"] = false; render(); };
+
+    body.appendChild(form);
+    panel.appendChild(body);
+
+    // Katalogsuche-Verhalten nach dem Einfügen ins DOM binden
+    setTimeout(() => {
+      const input = document.getElementById("problemCatalogSearch");
+      const results = document.getElementById("problemCatalogResults");
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        if (q.length < 2) { results.style.display = "none"; results.innerHTML = ""; return; }
+        const matches = PROBLEM_CATALOG.filter(p => p.title.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
+        results.innerHTML = matches.map(p => `<div class="catalog-item" data-code="${p.code}"><span class="code">${p.code}</span>${p.title}</div>`).join("") || `<div class="catalog-item muted">Keine Treffer</div>`;
+        results.style.display = "block";
+        results.querySelectorAll(".catalog-item[data-code]").forEach(item => {
+          item.addEventListener("click", () => {
+            const p = PROBLEM_CATALOG.find(x => x.code === item.dataset.code);
+            document.getElementById("newProblemTitle").value = p.title;
+            results.style.display = "none";
+          });
+        });
+      });
+    }, 0);
+  }
+
+  return panel;
+}
+
+function addProblemFromCap(cap) {
+  cap.used = true;
+  state.plan.problems.push({
+    id: nextId(),
+    title: cap.title,
+    source: "RAI_CAP",
+    sourceRef: `RAI-LTCF CAP, Ergebnis vom ${cap.date}`,
+    pes: { p: cap.title, e: cap.text, s: "" },
+    status: "aktiv",
+    sequence: state.plan.problems.length + 1,
+    goals: [],
+    interventions: []
+  });
+  openForms["addProblem"] = false;
+  render();
+}
+
+function addFreetextProblem(title, e, s) {
+  state.plan.problems.push({
+    id: nextId(),
+    title,
+    source: "NONE",
+    sourceRef: null,
+    pes: { p: title, e: e || "—", s: s || "—" },
+    status: "aktiv",
+    sequence: state.plan.problems.length + 1,
+    goals: [],
+    interventions: []
+  });
+  openForms["addProblem"] = false;
+  render();
+}
+
+function renderAddGoalRow(problem) {
+  const key = "addGoal-" + problem.id;
+  const wrap = document.createElement("div");
+  wrap.className = "add-row";
+
+  if (!openForms[key]) {
+    const btn = document.createElement("button");
+    btn.className = "btn small secondary";
+    btn.textContent = "+ Ziel hinzufügen";
+    btn.onclick = () => { openForms[key] = true; render(); };
+    wrap.appendChild(btn);
+    return wrap;
+  }
+
+  const form = document.createElement("form");
+  form.className = "inline-form";
+  form.innerHTML = `
+    <div class="form-row">
+      <label>NOC-Katalogsuche (optional)</label>
+      <input type="text" placeholder="z. B. Sturz, Schmerz …" class="noc-search">
+      <div class="catalog-results noc-results" style="display:none;"></div>
+      <div class="small muted noc-selected"></div>
+    </div>
+    <div class="form-row"><label>Zielformulierung *</label><input type="text" class="goal-text" required></div>
+    <div class="form-grid2">
+      <div class="form-row"><label>Zieldatum *</label><input type="date" class="goal-date" required value="${addDays(today,30).toISOString().slice(0,10)}"></div>
+      <div class="form-row"><label>Zieltyp</label>
+        <select class="goal-type"><option>Nahziel</option><option>Fernziel</option></select>
+      </div>
+    </div>
+    <div class="form-grid2 noc-values" style="display:none;">
+      <div class="form-row"><label>Ausgangswert (1–5)</label><input type="number" min="1" max="5" class="goal-baseline" value="2"></div>
+      <div class="form-row"><label>Zielwert (1–5)</label><input type="number" min="1" max="5" class="goal-target" value="4"></div>
+    </div>
+    <div class="form-row"><label>Evaluationsintervall (Tage)</label><input type="number" class="goal-interval" value="14" min="1"></div>
+    <div class="form-actions">
+      <button type="button" class="btn secondary small cancel">Abbrechen</button>
+      <button type="submit" class="btn small">Ziel speichern</button>
+    </div>
+  `;
+
+  let selectedNoc = null;
+  form.querySelector(".cancel").onclick = () => { openForms[key] = false; render(); };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const text = form.querySelector(".goal-text").value.trim();
+    if (!text) return;
+    const dateVal = form.querySelector(".goal-date").value;
+    problem.goals.push({
+      id: nextId(),
+      text,
+      targetDate: dateVal ? new Date(dateVal) : addDays(today, 30),
+      type: form.querySelector(".goal-type").value,
+      nocRef: selectedNoc,
+      baseline: selectedNoc ? Number(form.querySelector(".goal-baseline").value) : null,
+      target: selectedNoc ? Number(form.querySelector(".goal-target").value) : null,
+      current: selectedNoc ? Number(form.querySelector(".goal-baseline").value) : null,
+      intervalDays: Number(form.querySelector(".goal-interval").value) || 14,
+      lastEvalDate: today,
+      status: "aktiv",
+      history: []
+    });
+    openForms[key] = false;
+    render();
+  });
+
+  wrap.appendChild(form);
+
+  setTimeout(() => {
+    const input = form.querySelector(".noc-search");
+    const results = form.querySelector(".noc-results");
+    const valuesBlock = form.querySelector(".noc-values");
+    const selectedLabel = form.querySelector(".noc-selected");
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { results.style.display = "none"; return; }
+      const matches = NOC_CATALOG.filter(n => n.title.toLowerCase().includes(q) || n.code.toLowerCase().includes(q));
+      results.innerHTML = matches.map(n => `<div class="catalog-item" data-code="${n.code}"><span class="code">${n.code}</span>${n.title}</div>`).join("") || `<div class="catalog-item muted">Keine Treffer</div>`;
+      results.style.display = "block";
+      results.querySelectorAll(".catalog-item[data-code]").forEach(item => {
+        item.addEventListener("click", () => {
+          selectedNoc = NOC_CATALOG.find(x => x.code === item.dataset.code);
+          selectedLabel.textContent = "Gewählt: " + selectedNoc.code + " " + selectedNoc.title + " — Skalenanker: " + Object.entries(selectedNoc.anchors).map(([k,v]) => k+"="+v).join(", ");
+          valuesBlock.style.display = "grid";
+          results.style.display = "none";
+        });
+      });
+    });
+  }, 0);
+
+  return wrap;
+}
+
+function renderAddInterventionRow(problem) {
+  const key = "addInt-" + problem.id;
+  const wrap = document.createElement("div");
+  wrap.className = "add-row";
+
+  if (!openForms[key]) {
+    const btn = document.createElement("button");
+    btn.className = "btn small secondary";
+    btn.textContent = "+ Massnahme hinzufügen";
+    btn.onclick = () => { openForms[key] = true; render(); };
+    wrap.appendChild(btn);
+    return wrap;
+  }
+
+  const form = document.createElement("form");
+  form.className = "inline-form";
+  form.innerHTML = `
+    <div class="form-row">
+      <label>NIC-Katalogsuche (optional)</label>
+      <input type="text" placeholder="z. B. Sturz, Schmerz …" class="nic-search">
+      <div class="catalog-results nic-results" style="display:none;"></div>
+      <div class="nic-activities" style="display:none;"></div>
+    </div>
+    <div class="form-row"><label>Bezeichnung *</label><input type="text" class="int-title" required></div>
+    <div class="form-row"><label>Durchführungshinweise</label><textarea rows="2" class="int-details"></textarea></div>
+    <div class="form-grid2">
+      <div class="form-row"><label>Frequenztyp</label>
+        <select class="int-freqtype">
+          <option>Schichtbezug</option>
+          <option>n-mal pro Tag</option>
+          <option>Bei Bedarf</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Verantwortliche Qualifikation</label>
+        <select class="int-qual"><option>FaGe / Pflegefachperson</option><option>Pflegefachperson</option><option>FaGe</option></select>
+      </div>
+    </div>
+    <div class="form-row"><label>Schicht(en)</label>
+      <div>
+        <label class="small"><input type="checkbox" class="int-shift" value="Früh" checked> Früh</label>
+        <label class="small"><input type="checkbox" class="int-shift" value="Spät" checked> Spät</label>
+        <label class="small"><input type="checkbox" class="int-shift" value="Nacht"> Nacht</label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn secondary small cancel">Abbrechen</button>
+      <button type="submit" class="btn small">Massnahme speichern</button>
+    </div>
+  `;
+
+  let selectedNic = null;
+  let selectedActivities = [];
+
+  form.querySelector(".cancel").onclick = () => { openForms[key] = false; render(); };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const title = form.querySelector(".int-title").value.trim();
+    if (!title) return;
+    const shifts = [...form.querySelectorAll(".int-shift:checked")].map(c => c.value);
+    let details = form.querySelector(".int-details").value.trim();
+    if (selectedActivities.length) {
+      details = (details ? details + " — " : "") + selectedActivities.join("; ");
+    }
+    problem.interventions.push({
+      id: nextId(),
+      title,
+      details: details || "—",
+      frequencyType: form.querySelector(".int-freqtype").value,
+      timesPerDay: 3,
+      shifts,
+      qualification: form.querySelector(".int-qual").value,
+      begin: today,
+      end: null,
+      nicRef: selectedNic,
+      status: "aktiv"
+    });
+    openForms[key] = false;
+    render();
+  });
+
+  wrap.appendChild(form);
+
+  setTimeout(() => {
+    const input = form.querySelector(".nic-search");
+    const results = form.querySelector(".nic-results");
+    const actWrap = form.querySelector(".nic-activities");
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { results.style.display = "none"; return; }
+      const matches = NIC_CATALOG.filter(n => n.title.toLowerCase().includes(q) || n.code.toLowerCase().includes(q));
+      results.innerHTML = matches.map(n => `<div class="catalog-item" data-code="${n.code}"><span class="code">${n.code}</span>${n.title}</div>`).join("") || `<div class="catalog-item muted">Keine Treffer</div>`;
+      results.style.display = "block";
+      results.querySelectorAll(".catalog-item[data-code]").forEach(item => {
+        item.addEventListener("click", () => {
+          selectedNic = NIC_CATALOG.find(x => x.code === item.dataset.code);
+          form.querySelector(".int-title").value = selectedNic.title;
+          actWrap.style.display = "block";
+          actWrap.innerHTML = `<div class="small muted" style="margin:6px 0 4px;">Aktivitäten auswählen (werden in Durchführungshinweise übernommen):</div>` +
+            selectedNic.activities.map((a,i) => `<label class="small" style="display:block;margin-bottom:3px;"><input type="checkbox" class="nic-act" value="${a}"> ${a}</label>`).join("");
+          actWrap.querySelectorAll(".nic-act").forEach(cb => cb.addEventListener("change", () => {
+            selectedActivities = [...actWrap.querySelectorAll(".nic-act:checked")].map(c => c.value);
+          }));
+          results.style.display = "none";
+        });
+      });
+    });
+  }, 0);
+
+  return wrap;
+}
+
+function renderEpaAcCard() {
+  const wrap = document.createElement("div");
+  wrap.className = "panel";
+  const body = document.createElement("div");
+  body.className = "panel-body";
+  if (EPA_AC_AVAILABLE) {
+    body.innerHTML = `<div class="subsection-label">epaAC-Impulse</div><div>…</div>`;
+  } else {
+    body.innerHTML = `
+      <div class="disabled-card">
+        <strong>epaAC-Impulse</strong> — in diesem Prototyp deaktiviert.
+        Integrationsweg noch offen (<span class="op-note">OP-02b</span>: konfiguriertes Erhebungsinstrument in ascertainment-management vs. eigene Integration;
+        zudem <span class="op-note">OP-02a</span>: epaAC vs. epaLTC für Langzeitpflege zu klären).
+        Verhalten entspricht dem in PP-013/PP-012 AK4 beschriebenen «keine Konfiguration → Bereich ausgeblendet».
+      </div>
+    `;
+  }
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function renderOpNotesPlan() {
+  const d = document.createElement("details");
+  d.className = "op-panel";
+  d.innerHTML = `
+    <summary>Offene fachliche Punkte, die diese Ansicht betreffen</summary>
+    <table class="op-table">
+      <tr><th>ID</th><th>Punkt</th></tr>
+      <tr><td>OP-01</td><td>Lizenzmodell NIC/NOC — im Prototyp durch fiktiven Demo-Katalog ersetzt.</td></tr>
+      <tr><td>OP-03</td><td>NANDA-I nicht beauftragt — Problemkatalog ist generischer Kundenkatalog.</td></tr>
+      <tr><td>OP-04</td><td>Re-Visierung nach Änderung an freigegebenem Plan: im Prototyp nicht erzwungen (Entscheid offen).</td></tr>
+      <tr><td>OP-05</td><td>Schichtdefinitionen: im Prototyp fest codiert (Früh/Spät/Nacht) statt aus organisational-structure gelesen.</td></tr>
+    </table>
+  `;
+  return d;
+}
+
+/* ---------------------------------------------------------------------
+   RENDER: ANSICHT 2 — SAMMEL-EVALUATION
+--------------------------------------------------------------------- */
+
+let openEval = null; // goal.id
+
+function renderEvalView() {
+  const el = document.createElement("div");
+
+  const allGoals = [];
+  state.plan.problems.forEach(p => p.goals.forEach(g => {
+    if (g.status === "aktiv") allGoals.push({ goal: g, problem: p });
+  }));
+  allGoals.sort((a,b) => nextDue(a.goal) - nextDue(b.goal));
+
+  const intro = document.createElement("div");
+  intro.className = "panel";
+  intro.innerHTML = `<div class="panel-body small muted">
+    Sammelmaske: alle offenen Ziele mit Fälligkeit, sortiert nach Dringlichkeit. Evaluation eines Ziels ist mit maximal einem
+    zusätzlichen Klick pro Ziel möglich (PP-040 AK3). Rot = überfällig, gelb = fällig in ≤ 3 Tagen.
+  </div>`;
+  el.appendChild(intro);
+
+  if (allGoals.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Keine aktiven Ziele zur Evaluation.";
+    el.appendChild(empty);
+    return el;
+  }
+
+  allGoals.forEach(({ goal, problem }) => {
+    el.appendChild(renderEvalRow(goal, problem));
+  });
+
+  return el;
+}
+
+function renderEvalRow(goal, problem) {
+  const wrap = document.createElement("div");
+  const ds = dueState(goal);
+  const row = document.createElement("div");
+  row.className = "eval-row " + (ds === "overdue" ? "overdue" : ds === "due-soon" ? "due-soon" : "");
+
+  const due = nextDue(goal);
+  const diff = daysBetween(today, due);
+  const dueLabel = diff < 0 ? `${Math.abs(diff)} Tag(e) überfällig` : diff === 0 ? "heute fällig" : `fällig in ${diff} Tag(en)`;
+  const dueClass = ds === "overdue" ? "overdue-text" : ds === "due-soon" ? "soon-text" : "ok-text";
+
+  row.innerHTML = `
+    <div>
+      <div class="goal-title">${goal.text}</div>
+      <div class="small muted">Problem: ${problem.title} ${goal.nocRef ? "· " + goal.nocRef.code + " " + goal.nocRef.title + " (aktuell " + goal.current + "/5)" : ""}</div>
+      <div class="eval-due ${dueClass}">${dueLabel} · Fälligkeit ${fmt(due)}</div>
+    </div>
+  `;
+  const btn = document.createElement("button");
+  btn.className = "btn small" + (openEval === goal.id ? " secondary" : "");
+  btn.textContent = openEval === goal.id ? "Schliessen" : "Evaluieren";
+  btn.onclick = () => { openEval = openEval === goal.id ? null : goal.id; render(); };
+  row.appendChild(btn);
+  wrap.appendChild(row);
+
+  if (openEval === goal.id) {
+    wrap.appendChild(renderEvalForm(goal));
+  }
+
+  if (goal.history.length) {
+    const hist = document.createElement("div");
+    hist.className = "history-list";
+    hist.innerHTML = `<strong class="small">Verlauf (unveränderlich):</strong>` +
+      goal.history.slice().reverse().map(h => `
+        <div class="history-item">${fmt(h.date)} — ${h.result}${h.value != null ? " · Wert " + h.value + "/5" : ""} · Entscheid: ${h.decision}${h.note ? " — " + h.note : ""}</div>
+      `).join("");
+    wrap.appendChild(hist);
+  }
+
+  return wrap;
+}
+
+function renderEvalForm(goal) {
+  const box = document.createElement("form");
+  box.className = "inline-form eval-detail";
+  box.innerHTML = `
+    ${goal.nocRef ? `
+      <div class="form-row">
+        <label>Neuer Wert auf Skala «${goal.nocRef.title}» (1–5)</label>
+        <input type="range" min="1" max="5" value="${goal.current}" class="eval-value">
+        <div class="small muted eval-value-label">${goal.current} — ${goal.nocRef.anchors[goal.current]}</div>
+      </div>
+    ` : ""}
+    <div class="form-row">
+      <label>Ergebnisstatus *</label>
+      <select class="eval-result" required>
+        <option value="erreicht">erreicht</option>
+        <option value="teilweise erreicht" selected>teilweise erreicht</option>
+        <option value="nicht erreicht">nicht erreicht</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Begründung / Beobachtung (Pflicht bei «nicht erreicht»)</label>
+      <textarea rows="2" class="eval-note"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Entscheid *</label>
+      <select class="eval-decision" required>
+        <option value="fortführen">fortführen</option>
+        <option value="anpassen">anpassen</option>
+        <option value="abschliessen">abschliessen</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn small">Evaluation speichern</button>
+    </div>
+  `;
+
+  if (goal.nocRef) {
+    setTimeout(() => {
+      const slider = box.querySelector(".eval-value");
+      const label = box.querySelector(".eval-value-label");
+      slider.addEventListener("input", () => {
+        label.textContent = slider.value + " — " + goal.nocRef.anchors[slider.value];
+      });
+    }, 0);
+  }
+
+  box.addEventListener("submit", e => {
+    e.preventDefault();
+    const result = box.querySelector(".eval-result").value;
+    const note = box.querySelector(".eval-note").value.trim();
+    const decision = box.querySelector(".eval-decision").value;
+    if (result === "nicht erreicht" && !note) {
+      alert("Begründung ist bei «nicht erreicht» Pflicht (PP-040 AK1).");
+      return;
+    }
+    const value = goal.nocRef ? Number(box.querySelector(".eval-value").value) : null;
+    goal.history.push({ date: today, value, result, decision, note });
+    if (value != null) goal.current = value;
+    goal.lastEvalDate = today;
+    if (decision === "abschliessen") goal.status = result === "erreicht" ? "erreicht" : "nicht erreicht";
+    openEval = null;
+    render();
+  });
+
+  return box;
+}
+
+/* ---------------------------------------------------------------------
+   RENDER: ANSICHT 3 — SCHICHT-LESEANSICHT
+--------------------------------------------------------------------- */
+
+let activeShift = "Früh";
+let checkedInterventions = new Set();
+
+function renderShiftView() {
+  const el = document.createElement("div");
+
+  const filter = document.createElement("div");
+  filter.className = "shift-filter";
+  ["Früh", "Spät", "Nacht", "Alle"].forEach(s => {
+    const b = document.createElement("button");
+    b.className = "shift-btn" + (activeShift === s ? " active" : "");
+    b.textContent = s;
+    b.onclick = () => { activeShift = s; render(); };
+    filter.appendChild(b);
+  });
+  el.appendChild(filter);
+
+  const relevantProblems = state.plan.problems
+    .map(problem => ({
+      problem,
+      interventions: problem.interventions.filter(iv =>
+        iv.status === "aktiv" && (activeShift === "Alle" || iv.shifts.includes(activeShift))
+      )
+    }))
+    .filter(x => x.interventions.length > 0);
+
+  if (relevantProblems.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Keine aktiven Massnahmen für die gewählte Schicht.";
+    el.appendChild(empty);
+    return el;
+  }
+
+  relevantProblems.forEach(({ problem, interventions }) => {
+    const group = document.createElement("div");
+    group.className = "shift-group";
+    const title = document.createElement("div");
+    title.className = "shift-group-title";
+    title.textContent = problem.title;
+    group.appendChild(title);
+
+    interventions.forEach(iv => {
+      const card = document.createElement("div");
+      card.className = "shift-card";
+      const checked = checkedInterventions.has(iv.id);
+      card.innerHTML = `
+        <div class="shift-check ${checked ? "checked" : ""}" data-id="${iv.id}">${checked ? "✓" : ""}</div>
+        <div>
+          <div class="shift-card-title">${iv.title}</div>
+          <div class="shift-card-sub">${iv.frequencyType === "Schichtbezug" ? "Schicht: " + iv.shifts.join(", ") : iv.frequencyType} · ${iv.qualification}</div>
+          <div class="shift-card-hint">${iv.details}</div>
+        </div>
+      `;
+      card.querySelector(".shift-check").addEventListener("click", () => {
+        if (checkedInterventions.has(iv.id)) checkedInterventions.delete(iv.id);
+        else checkedInterventions.add(iv.id);
+        render();
+      });
+      group.appendChild(card);
+    });
+
+    el.appendChild(group);
+  });
+
+  const note = document.createElement("div");
+  note.className = "panel";
+  note.innerHTML = `<div class="panel-body small muted">
+    Ansicht read-only bezüglich Planinhalt (PP-062). Das Häkchen ist eine reine Beobachtungsmarkierung im Prototyp —
+    die eigentliche Dokumentation der Durchführung erfolgt im Verlaufsbericht und wird dort mit der Massnahme verknüpft (PP-032),
+    nicht in dieser Ansicht selbst erzwungen.
+  </div>`;
+  el.appendChild(note);
+
+  return el;
+}
+
+/* ---------------------------------------------------------------------
+   HAUPT-RENDER
+--------------------------------------------------------------------- */
+
+function render() {
+  renderHeader();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  if (activeTab === "plan") app.appendChild(renderPlanView());
+  else if (activeTab === "eval") app.appendChild(renderEvalView());
+  else app.appendChild(renderShiftView());
+}
+
+render();
+</script>
+</body>
+</html>
