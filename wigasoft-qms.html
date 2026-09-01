@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WigaSoft QMS-Aufbau | ISO 13485 / IEC 62304</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0d1f2d;
+  --paper: #f4f1eb;
+  --deep: #0a1929;
+  --teal: #1a7a6e;
+  --teal-light: #2aaf9f;
+  --gold: #c8a96e;
+  --muted: #6f7f8c;
+  --line: rgba(13,31,45,0.14);
+  --red: #b5453b;
+  --amber: #b8863a;
+  --green: #1a7a6e;
+  --grey: #8a95a0;
+  --card: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+a { color: var(--teal); }
+
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; color: var(--ink); }
+
+header.top {
+  background: var(--deep);
+  color: #fff;
+  padding: 28px 36px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand-tag {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 10px;
+}
+
+.brand-title {
+  font-size: 32px;
+  color: #fff;
+}
+.brand-title em { color: var(--gold); font-style: italic; }
+
+.brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 6px;
+  max-width: 560px;
+}
+
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+button, .btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 9px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+button:hover, .btn:hover { border-color: var(--teal-light); color: var(--teal-light); }
+button.primary { background: var(--teal); border-color: var(--teal); }
+button.primary:hover { background: var(--teal-light); border-color: var(--teal-light); color: #06110e; }
+button.danger:hover { border-color: var(--red); color: #ff9d90; }
+
+nav.tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+
+nav.tabs button.tab {
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.55);
+  padding: 8px 14px;
+  font-size: 11px;
+}
+nav.tabs button.tab.active {
+  color: #fff;
+  border-bottom: 2px solid var(--gold);
+}
+
+main { padding: 32px 36px 80px; max-width: 1400px; margin: 0 auto; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.infobox {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  padding: 18px 22px;
+  font-size: 11.5px;
+  color: #445;
+  margin-bottom: 24px;
+}
+.infobox b { color: var(--ink); }
+.infobox summary { cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink); }
+.infobox dl { margin-top: 14px; display: grid; grid-template-columns: 150px 1fr; gap: 8px 18px; }
+.infobox dt { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+.infobox dd { font-size: 11.5px; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.stat-tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--ink); }
+.stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; }
+.stat-tile.vorhanden .stat-num { color: var(--green); }
+.stat-tile.teilweise .stat-num { color: var(--amber); }
+.stat-tile.fehlt .stat-num { color: var(--red); }
+.stat-tile.nz .stat-num { color: var(--grey); }
+
+.section-title {
+  font-size: 22px;
+  margin: 30px 0 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.section-title small { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+.progress-row {
+  display: grid;
+  grid-template-columns: 260px 1fr 60px;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.progress-bar {
+  height: 10px;
+  background: #e5e0d5;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+}
+.progress-bar span { display: block; height: 100%; }
+.progress-bar .seg-vorhanden { background: var(--green); }
+.progress-bar .seg-teilweise { background: var(--amber); }
+.progress-bar .seg-fehlt { background: #d8c9b8; }
+.progress-pct { text-align: right; color: var(--muted); }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 16px;
+  align-items: center;
+}
+.toolbar input[type=text], .toolbar select {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 2px;
+}
+.toolbar .count { font-size: 10.5px; color: var(--muted); margin-left: auto; }
+
+.cluster-block { margin-bottom: 26px; }
+.cluster-head {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cluster-head .cluster-progress { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 11.5px;
+}
+table.data th {
+  text-align: left;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+table.data td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.data tr:hover td { background: rgba(26,122,110,0.04); }
+.doc-cell { min-width: 240px; max-width: 380px; }
+.doc-title { color: var(--ink); }
+.doc-meta { color: var(--muted); font-size: 10px; margin-top: 3px; }
+.nr-cell { color: var(--muted); width: 30px; }
+
+.badge {
+  display: inline-block;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge.prio-1 { background: rgba(181,69,59,0.12); color: var(--red); border-color: rgba(181,69,59,0.3); }
+.badge.prio-2 { background: rgba(184,134,58,0.12); color: var(--amber); border-color: rgba(184,134,58,0.3); }
+.badge.prio-3 { background: rgba(138,149,160,0.12); color: var(--grey); border-color: rgba(138,149,160,0.3); }
+.badge.app-anwendbar { background: rgba(26,122,110,0.1); color: var(--teal); border-color: rgba(26,122,110,0.3); }
+.badge.app-angepasst { background: rgba(42,175,159,0.12); color: var(--teal-light); border-color: rgba(42,175,159,0.35); }
+.badge.app-nz { background: rgba(138,149,160,0.12); color: var(--grey); border-color: rgba(138,149,160,0.3); }
+.badge.zu-zugeordnet { background: rgba(26,122,110,0.1); color: var(--teal); border-color: rgba(26,122,110,0.3); }
+.badge.zu-teilweise { background: rgba(184,134,58,0.12); color: var(--amber); border-color: rgba(184,134,58,0.3); }
+.badge.zu-nz { background: rgba(138,149,160,0.12); color: var(--grey); border-color: rgba(138,149,160,0.3); }
+.badge.herkunft-k2 { background: rgba(13,31,45,0.06); color: var(--ink); }
+.badge.herkunft-erg { background: rgba(200,169,110,0.15); color: #8a6a2f; }
+
+select.status-select {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+}
+select.status-select.st-vorhanden { border-color: var(--green); color: var(--green); }
+select.status-select.st-teilweise { border-color: var(--amber); color: var(--amber); }
+select.status-select.st-fehlt { border-color: var(--red); color: var(--red); }
+select.status-select.st-nz { border-color: var(--grey); color: var(--grey); }
+
+input.field, textarea.field {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fffdf9;
+  color: var(--ink);
+  width: 100%;
+  min-width: 90px;
+}
+textarea.field { resize: vertical; min-height: 32px; }
+.field-cell { min-width: 110px; }
+.hint-text { color: var(--muted); font-size: 10px; margin-top: 3px; font-style: italic; }
+
+.wave-block { margin-bottom: 30px; }
+.wave-head {
+  background: var(--deep);
+  color: #fff;
+  padding: 16px 20px;
+}
+.wave-head h3 { color: #fff; font-size: 19px; margin-bottom: 4px; }
+.wave-head p { font-size: 11px; color: rgba(255,255,255,0.6); max-width: 900px; }
+
+.sopnr-chip {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  min-width: 20px;
+  text-align: center;
+}
+.sopnr-chip.action { background: var(--gold); color: #3a2c0f; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip-list .sopnr-chip { cursor: default; }
+
+footer.qms-footer {
+  padding: 30px 36px 60px;
+  font-size: 10.5px;
+  color: var(--muted);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .progress-row { grid-template-columns: 1fr; }
+  main { padding: 24px 16px 60px; }
+  header.top { padding: 20px 16px; }
+  table.data { font-size: 10.5px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div>
+      <div class="brand-tag">WigaSoft AG · QMS-Aufbau · ISO 13485 / IEC 62304</div>
+      <h1 class="brand-title">SOP-Zielliste &amp; <em>13485-Gap</em></h1>
+      <p class="brand-sub">Arbeitswerkzeug zum Aufbau des Qualitätsmanagementsystems für die WiCare-Produktfamilie (MDSW-Zertifizierung). Basis: Zielliste v0.8, 31.08.2026.</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-export" class="btn">Export (JSON)</button>
+      <button id="btn-import" class="btn">Import</button>
+      <input id="file-import" type="file" accept="application/json" style="display:none">
+      <button id="btn-csv" class="btn">CSV (SOP-Liste)</button>
+      <button id="btn-reset" class="btn danger">Zurücksetzen</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Übersicht</button>
+    <button class="tab" data-tab="sop">SOP-Zielliste</button>
+    <button class="tab" data-tab="gap">13485-Gap-Analyse</button>
+    <button class="tab" data-tab="norm">Normenreferenz</button>
+    <button class="tab" data-tab="phase">Phasenplan</button>
+  </nav>
+</header>
+
+<main>
+  <div id="panel-dashboard" class="panel active">
+    
+<details class="infobox" open>
+  <summary>Über dieses Werkzeug</summary>
+  <dl>
+    <dt>Zweck</dt>
+    <dd>Arbeitsgrundlage für den QMS-Aufbau: (1) hardware-bereinigte Zielliste der SOPs/Dokumente für WigaSoft als reinen Software-Hersteller, (2) Gap-Analyse gegen die Pflichtdokumente und Pflichtaufzeichnungen der ISO 13485:2016.</dd>
+    <dt>Quelle</dt>
+    <dd>Abgeleitet aus WigaSoft_SOPZielliste_13485Gap_v0.8.xlsx (Arbeitsstand, abgeleitet aus Document Control Index K2 Medical Systems / Harris-Gruppe, Stand August 2026).</dd>
+    <dt>Status-Erfassung</dt>
+    <dd>Alle Eingaben (Status, Verantwortlich, Termine, Notizen) werden ausschliesslich lokal im Browser gespeichert (localStorage) — nicht auf einem Server. Für Team-Abstimmung: Export als JSON und gemeinsam ablegen, bei Bedarf wieder importieren.</dd>
+    <dt>Status-Definition</dt>
+    <dd><b>vorhanden</b> = Dokument existiert und ist nutzbar · <b>teilweise</b> = Ansatz/informell vorhanden, nicht QMS-tauglich · <b>fehlt</b> = nicht vorhanden · <b>n.z.</b> = nicht zutreffend (Begründung in Notiz)</dd>
+    <dt>Abgrenzung</dt>
+    <dd>Kein Ersatz für RA-Beratung oder Konformitätsbewertungsstelle. Normbezüge und Zuordnungen sind Arbeitsstand, nicht juristisch geprüft. Nichtanwendbarkeiten sind gemäss ISO 13485:2016 (Kap. 1, 4.2.2) im QM-Handbuch zu dokumentieren und zu begründen.</dd>
+    <dt>Gruppen-Hebel</dt>
+    <dd>Zu allen Zeilen mit Herkunft „K2" existieren in der Gruppe bereits gelenkte Originaldokumente — vor Eigenerstellung Wiederverwendung über Harris/Constellation prüfen.</dd>
+  </dl>
+</details>
+
+    <div class="stat-grid" id="stat-grid"></div>
+    <p class="hint-text" id="nz-note" style="margin-bottom:22px;"></p>
+
+    <div class="section-title">Fortschritt nach Cluster <small>SOP-Zielliste</small></div>
+    <div id="cluster-progress"></div>
+
+    <div class="section-title">Fortschritt nach Welle <small>Phasenplan</small></div>
+    <div id="wave-progress"></div>
+  </div>
+
+  <div id="panel-sop" class="panel">
+    <div class="toolbar">
+      <input type="text" id="sop-search" placeholder="Suche in Dokument / Normbezug…">
+      <select id="sop-filter-cluster"><option value="">Alle Cluster</option></select>
+      <select id="sop-filter-prio">
+        <option value="">Alle Prioritäten</option>
+        <option value="1">Prio 1</option>
+        <option value="2">Prio 2</option>
+        <option value="3">Prio 3</option>
+      </select>
+      <select id="sop-filter-status">
+        <option value="">Alle Status</option>
+        <option value="">— offen —</option>
+        <option value="fehlt">fehlt</option>
+        <option value="teilweise">teilweise</option>
+        <option value="vorhanden">vorhanden</option>
+        <option value="n.z.">n.z.</option>
+      </select>
+      <span class="count" id="sop-count"></span>
+    </div>
+    <div id="sop-content"></div>
+  </div>
+
+  <div id="panel-gap" class="panel">
+    <div class="toolbar">
+      <input type="text" id="gap-search" placeholder="Suche in Anforderung…">
+      <select id="gap-filter-kategorie">
+        <option value="">Alle Kategorien</option>
+        <option value="Pflichtdokument">Pflichtdokumente</option>
+        <option value="Pflichtaufzeichnung">Pflichtaufzeichnungen</option>
+        <option value="optional">Optionale Dokumente</option>
+      </select>
+      <select id="gap-filter-anwendbarkeit">
+        <option value="">Alle Anwendbarkeiten</option>
+        <option value="anwendbar">anwendbar</option>
+        <option value="angepasst">anwendbar (angepasst)</option>
+        <option value="nz">n.z. (begründen)</option>
+      </select>
+      <select id="gap-filter-status">
+        <option value="">Alle Status</option>
+        <option value="fehlt">fehlt</option>
+        <option value="teilweise">teilweise</option>
+        <option value="vorhanden">vorhanden</option>
+        <option value="n.z.">n.z.</option>
+      </select>
+      <span class="count" id="gap-count"></span>
+    </div>
+    <div id="gap-content"></div>
+  </div>
+
+  <div id="panel-norm" class="panel">
+    <div class="toolbar">
+      <input type="text" id="norm-search" placeholder="Suche in Klausel / Kurzbeschreibung…">
+      <select id="norm-filter-regelwerk"><option value="">Alle Regelwerke</option></select>
+      <select id="norm-filter-zuordnung">
+        <option value="">Alle Zuordnungen</option>
+        <option value="zugeordnet">zugeordnet</option>
+        <option value="teilweise">teilweise zugeordnet</option>
+        <option value="nz">n.z.</option>
+      </select>
+      <span class="count" id="norm-count"></span>
+    </div>
+    <div id="norm-content"></div>
+  </div>
+
+  <div id="panel-phase" class="panel">
+    <div class="toolbar">
+      <input type="text" id="phase-search" placeholder="Suche in Dokument / Aktion…">
+      <span class="count" id="phase-count"></span>
+    </div>
+    <div id="phase-content"></div>
+  </div>
+</main>
+
+<footer class="qms-footer">
+  WigaSoft AG · Arbeitsstand v0.8 (31.08.2026) · Kein Ersatz für RA-Beratung oder Konformitätsbewertungsstelle. Alle Statusangaben und Notizen werden ausschliesslich lokal in diesem Browser gespeichert.
+</footer>
+
+<script id="qms-data" type="application/json">{"sopClusters": [{"cluster": "Cluster A — QMS-Kern (ISO 13485)", "items": [{"nr": 1, "doc": "Qualitätsmanagement-Handbuch (inkl. begründeter Nichtanwendbarkeiten)", "ref": "QUAL-1-001", "herkunft": "K2", "norm": "ISO 13485 4.2.1", "prio": 1}, {"nr": 2, "doc": "Qualitätspolitik & Qualitätsziele", "ref": "QUAL-1-002", "herkunft": "K2", "norm": "ISO 13485 4.2.1", "prio": 1}, {"nr": 3, "doc": "Rollen & Verantwortlichkeiten der Organisation (inkl. verantwortliche Person Art. 15 MDR)", "ref": "—", "herkunft": "Ergänzung", "norm": "ISO 13485 4.1.1, 5.5.1; MDR Art. 15", "prio": 1}, {"nr": 4, "doc": "Dokumentenlenkung", "ref": "QUAL-2-001", "herkunft": "K2", "norm": "ISO 13485 4.2.4", "prio": 1}, {"nr": 5, "doc": "Lenkung von Aufzeichnungen & Aufbewahrungsfristen", "ref": "QUAL-2-010, QUAL-2-021", "herkunft": "K2", "norm": "ISO 13485 4.2.5", "prio": 1}, {"nr": 6, "doc": "Managementbewertung", "ref": "QUAL-2-003", "herkunft": "K2", "norm": "ISO 13485 5.6", "prio": 1}, {"nr": 7, "doc": "Internes Audit (inkl. Auditorenqualifikation)", "ref": "QUAL-2-002, QUAL-2-012, TRAIN-2-001", "herkunft": "K2", "norm": "ISO 13485 8.2.4", "prio": 1}, {"nr": 8, "doc": "Korrektur- & Vorbeugemassnahmen (CAPA)", "ref": "QUAL-2-013", "herkunft": "K2", "norm": "ISO 13485 8.5.2, 8.5.3", "prio": 1}, {"nr": 9, "doc": "Lenkung nichtkonformer Produkte", "ref": "QUAL-2-017", "herkunft": "K2", "norm": "ISO 13485 8.3.1", "prio": 1}, {"nr": 10, "doc": "Änderungslenkung (ECO) — produkt- & dokumentübergreifend", "ref": "QUAL-2-020", "herkunft": "K2", "norm": "ISO 13485 7.3.9; IEC 62304 6.2", "prio": 1}, {"nr": 11, "doc": "Kompetenz, Schulung & Einarbeitung", "ref": "PERS-2-001, TRAIN-2-001", "herkunft": "K2", "norm": "ISO 13485 6.2", "prio": 2}, {"nr": 12, "doc": "Einkauf & Lieferantenbewertung inkl. Qualitätsvereinbarungen mit Outsourcing-Partnern (Hosting, RAISoft, Gruppen-IT)", "ref": "—", "herkunft": "Ergänzung", "norm": "ISO 13485 4.1.5, 7.4", "prio": 2}, {"nr": 13, "doc": "Kundenfeedback & Reklamationsbearbeitung", "ref": "—", "herkunft": "Ergänzung", "norm": "ISO 13485 8.2.1, 8.2.2", "prio": 1}, {"nr": 14, "doc": "Datenanalyse (Qualitätskennzahlen)", "ref": "—", "herkunft": "Ergänzung", "norm": "ISO 13485 8.4", "prio": 3}, {"nr": 15, "doc": "Sicherheitsanweisungen im Feld (FSCA) & Produktrückruf", "ref": "QUAL-2-015", "herkunft": "K2", "norm": "ISO 13485 8.3.3; MDR Art. 89", "prio": 1}, {"nr": 16, "doc": "Validierung von QMS-/Toolchain-Software (ALM, Ticketing, Build-Tools)", "ref": "QUAL-2-035", "herkunft": "K2", "norm": "ISO 13485 4.1.6, 7.6", "prio": 2}, {"nr": 17, "doc": "Infrastruktur & IT-Betrieb (Entwicklungs-, Build- & Testumgebungen)", "ref": "QUAL-2-031", "herkunft": "K2", "norm": "ISO 13485 6.3", "prio": 2}]}, {"cluster": "Cluster B — Software-Lebenszyklus (IEC 62304)", "items": [{"nr": 18, "doc": "Design- & Entwicklungsprozedur (übergeordnet, Projektentwicklung)", "ref": "ENG-2-002", "herkunft": "K2", "norm": "ISO 13485 7.3; IEC 62304 5.1", "prio": 1}, {"nr": 19, "doc": "Software-Entwicklungsprozedur inkl. Safety-Klassifizierung (A/B/C) je Software-System/-Item", "ref": "ENG-2-080", "herkunft": "K2", "norm": "IEC 62304 4.3, 5", "prio": 1}, {"nr": 20, "doc": "Software-Architektur & Segregationskonzept (MD- vs. Nicht-MD-Module, Plugin-Grenzen); externe Schnittstellen & Interoperabilität (GSPR 14.1/14.2, HL7/FHIR/REST-APIs)", "ref": "—", "herkunft": "Ergänzung", "norm": "IEC 62304 5.3, 5.4; MDR Anh. I 14.1/14.2", "prio": 1}, {"nr": 21, "doc": "Software-Anforderungsmanagement (Requirements je Produkt/Modul)", "ref": "ENG-2-068, ENG-2-097 ff.", "herkunft": "K2", "norm": "IEC 62304 5.2; ISO 13485 7.3.3", "prio": 1}, {"nr": 22, "doc": "Traceability-Matrix Anforderung–Risiko–Test je Produkt/Modul", "ref": "ENG-2-098/100/102/104", "herkunft": "K2", "norm": "IEC 62304 5.7, 7.3", "prio": 1}, {"nr": 23, "doc": "Source Code Control & Konfigurationsmanagement", "ref": "ENG-2-058", "herkunft": "K2", "norm": "IEC 62304 8", "prio": 1}, {"nr": 24, "doc": "Software-Release & Versionskontrolle (inkl. Regelung Release-Kopplung MD-/Nicht-MD-Module)", "ref": "QUAL-2-030, ENG-2-055", "herkunft": "K2", "norm": "IEC 62304 5.8", "prio": 1}, {"nr": 25, "doc": "Software-Test & Verifikation (Unit/Integration/System)", "ref": "ENG-2-041, QUAL-2-028", "herkunft": "K2", "norm": "IEC 62304 5.5–5.7", "prio": 1}, {"nr": 26, "doc": "Produktvalidierung (Validierung gegen Zweckbestimmung)", "ref": "QUAL-2-028", "herkunft": "K2", "norm": "ISO 13485 7.3.7", "prio": 1}, {"nr": 27, "doc": "Defect-, Anomalie- & Problemlösungsprozess", "ref": "ENG-2-062", "herkunft": "K2", "norm": "IEC 62304 9", "prio": 1}, {"nr": 28, "doc": "SOUP-Management (Angular, .NET, NHibernate, Bibliotheken: Inventar, Bewertung, Überwachung); Erstellung und kontinuierliche Pflege einer maschinenlesbaren Software Bill of Materials (SBOM) je Release gemäss MDCG 2019-16", "ref": "—", "herkunft": "Ergänzung", "norm": "IEC 62304 8.1.2; MDCG 2019-16", "prio": 1}, {"nr": 29, "doc": "Software-Wartung & Post-Release-Änderungen (inkl. Hotfix-Prozess)", "ref": "ENG-2-080", "herkunft": "K2", "norm": "IEC 62304 6", "prio": 2}, {"nr": 30, "doc": "Software-Installation / Deployment beim Kunden (inkl. Abnahmekriterien); End-of-Life-/End-of-Support-Konzept, Datenmigration bei Versionswechseln, sichere Datenlöschung", "ref": "ENG-2-076, SAM-2-005", "herkunft": "K2", "norm": "ISO 13485 7.5.3", "prio": 2}, {"nr": 31, "doc": "Design- & Entwicklungsreview", "ref": "ENG-2-001, ENG-2-004", "herkunft": "K2", "norm": "ISO 13485 7.3.5", "prio": 2}]}, {"cluster": "Cluster C — Risiko & Usability", "items": [{"nr": 32, "doc": "Risikomanagement für Medizinprodukte (Plan, Analyse, Bericht; Methodik z. B. FMEA)", "ref": "ENG-2-050, ENG-2-003", "herkunft": "K2", "norm": "ISO 14971; ISO 13485 7.1", "prio": 1}, {"nr": 33, "doc": "Gebrauchstauglichkeit / Usability Engineering (Use-Spezifikation, formative & summative Evaluation)", "ref": "—", "herkunft": "Ergänzung", "norm": "IEC 62366-1", "prio": 2}]}, {"cluster": "Cluster D — Regulatorik (MDR / MepV)", "items": [{"nr": 34, "doc": "Zweckbestimmung je Produkt/Modul als gelenktes Dokument; Claims Management & formale Freigabe von Marketing-/Vertriebsaussagen gemäss MDR Art. 7", "ref": "—", "herkunft": "Ergänzung", "norm": "MDR Anh. II 1.1; MDCG 2019-11; MDR Art. 7", "prio": 1}, {"nr": 35, "doc": "Technische Dokumentation: Struktur, Erstellung & Pflege (Anh. II/III) inkl. Technical-File-Register", "ref": "QUAL-2-006, TECHF-Register", "herkunft": "K2", "norm": "MDR Anh. II, III", "prio": 1}, {"nr": 36, "doc": "Konformitätsbewertung & CE-Kennzeichnung", "ref": "QUAL-2-008", "herkunft": "K2", "norm": "MDR Art. 52, Anh. IX; MepV Art. 21 ff.", "prio": 1}, {"nr": 37, "doc": "EU-Konformitätserklärung", "ref": "—", "herkunft": "Ergänzung", "norm": "MDR Art. 19, Anh. IV", "prio": 1}, {"nr": 38, "doc": "Klinische Bewertung (CEP/CER, Software-spezifisch)", "ref": "QUAL-2-039", "herkunft": "K2", "norm": "MDR Art. 61, Anh. XIV; MDCG 2020-1", "prio": 1}, {"nr": 39, "doc": "PMCF-Plan & -Auswertung", "ref": "—", "herkunft": "Ergänzung", "norm": "MDR Anh. XIV Teil B", "prio": 2}, {"nr": 40, "doc": "Post-Market Surveillance: Plan & Bericht", "ref": "QUAL-2-014", "herkunft": "K2", "norm": "MDR Art. 83–85", "prio": 1}, {"nr": 41, "doc": "PSUR-Erstellung (Klasse IIa: mind. alle 2 Jahre)", "ref": "QUAL-2-037", "herkunft": "K2", "norm": "MDR Art. 86", "prio": 2}, {"nr": 42, "doc": "Vigilance & Meldewesen: Swissmedic (CH) und EU-Mitgliedstaaten", "ref": "QUAL-2-005", "herkunft": "K2", "norm": "MepV Art. 66; MDR Art. 87 ff.", "prio": 1}, {"nr": 43, "doc": "UDI-Implementierung für Software (Basic UDI-DI, UDI-DI/PI, Darstellung im Produkt)", "ref": "QUAL-2-036", "herkunft": "K2", "norm": "MDR Art. 27, Anh. VI Teil C 6.5", "prio": 2}, {"nr": 44, "doc": "Registrierung swissdamed (Pflicht ab 07/2026) & EUDAMED", "ref": "QUAL-2-041", "herkunft": "K2", "norm": "MepV; MDR Art. 29–31", "prio": 1}, {"nr": 45, "doc": "Wirtschaftsakteure-Setup: EU-Bevollmächtigter, Importeure/Händler EU", "ref": "QUAL-3-005", "herkunft": "K2", "norm": "MDR Art. 11–14; Swissmedic MU600", "prio": 1}, {"nr": 46, "doc": "Regulatory-Compliance-Strategie (CH/EU-Doppelpfad)", "ref": "QUAL-2-038", "herkunft": "K2", "norm": "—", "prio": 2}, {"nr": 47, "doc": "Lenkung externer Normen & Regulatory Intelligence (MDCG-/Swissmedic-Monitoring, State-of-the-Art-Begründung nicht-harmonisierter Normen)", "ref": "QUAL-3-001, QUAL-2-041", "herkunft": "K2", "norm": "ISO 13485 4.2.4", "prio": 2}, {"nr": 48, "doc": "Behördenkommunikation & Regulatory Submissions", "ref": "QUAL-3-002", "herkunft": "K2", "norm": "—", "prio": 3}, {"nr": 49, "doc": "Notified-Body-Management (inkl. unangekündigte Audits)", "ref": "QUAL-3-004", "herkunft": "K2", "norm": "MDR Anh. IX", "prio": 3}, {"nr": 50, "doc": "Kennzeichnung & Gebrauchsanweisung (eIFU; Sprachanforderungen CH: D/F/I)", "ref": "QUAL-2-016, QUAL-2-042", "herkunft": "K2", "norm": "MDR Anh. I Kap. III; MepV Art. 16", "prio": 2}]}, {"cluster": "Cluster E — Cybersecurity & Datenschutz", "items": [{"nr": 51, "doc": "Informationssicherheits-Politik & ISMS-Grundgerüst (Policies-Set)", "ref": "IMS-2-001 ff.", "herkunft": "K2", "norm": "IEC 81001-5-1; MDCG 2019-16", "prio": 1}, {"nr": 52, "doc": "Secure Development Lifecycle (Security-Anforderungen, Threat Modeling, Security-Tests)", "ref": "—", "herkunft": "Ergänzung", "norm": "IEC 81001-5-1", "prio": 1}, {"nr": 53, "doc": "Schwachstellen- & Patch-Management (inkl. SOUP-Monitoring, koordinierte Offenlegung)", "ref": "IMS-2-014", "herkunft": "K2", "norm": "MDCG 2019-16; IEC 81001-5-1", "prio": 1}, {"nr": 54, "doc": "Security-Incident-Response (inkl. Schnittstelle zu Vigilance)", "ref": "IMS-2-019, IMS-3-015", "herkunft": "K2", "norm": "IEC 81001-5-1", "prio": 1}, {"nr": 55, "doc": "Zugriffskontrolle & Berechtigungsmanagement (intern & Betriebsumgebungen)", "ref": "IMS-2-003, IMS-3-001", "herkunft": "K2", "norm": "—", "prio": 2}, {"nr": 56, "doc": "Umgang mit Patientendaten & Datenschutz revDSG (Auskunftsrecht, Pseudonymisierung/Anonymisierung, Protokollierung nach Art. 4 DSV)", "ref": "QUAL-2-026, IMS-2-007, IMS-2-021, IMS-3-013", "herkunft": "K2", "norm": "revDSG / DSV; Abgrenzung zu GSPR 17.1 beachten", "prio": 2}, {"nr": 57, "doc": "Backup & Wiederherstellung (Entwicklungs- & Betriebsumgebungen)", "ref": "IMS-2-004, ENG-2-096", "herkunft": "K2", "norm": "—", "prio": 3}]}], "gapSections": [{"section": "Pflichtdokumente", "items": [{"nr": 1, "kategorie": "Pflichtdokument", "anforderung": "Dokumentation der Rolle(n) der Organisation (Hersteller etc.)", "klausel": "4.1.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 2, "kategorie": "Pflichtdokument", "anforderung": "Schriftliche Qualitätsvereinbarungen mit ausgelagerten Prozessen/Partnern", "klausel": "4.1.5", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "z. B. Hosting, RAISoft, Gruppen-Dienstleistungen"}, {"nr": 3, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Validierung der Anwendung von Computersoftware (QMS-Tools)", "klausel": "4.1.6, 7.5.6, 7.6", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "ALM-/Ticketing-/Build-Toolchain"}, {"nr": 4, "kategorie": "Pflichtdokument", "anforderung": "Qualitätsmanagement-Handbuch", "klausel": "4.2.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 5, "kategorie": "Pflichtdokument", "anforderung": "Qualitätspolitik", "klausel": "4.2.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 6, "kategorie": "Pflichtdokument", "anforderung": "Qualitätsziele", "klausel": "4.2.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 7, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Dokumentenlenkung", "klausel": "4.2.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 8, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Lenkung von Aufzeichnungen", "klausel": "4.2.5", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 9, "kategorie": "Pflichtdokument", "anforderung": "Verantwortlichkeiten und Befugnisse", "klausel": "5.5.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 10, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Managementbewertung", "klausel": "5.6.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 11, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Kompetenz, Schulung und Bewusstsein", "klausel": "6.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 12, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an die Infrastruktur", "klausel": "6.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "IT-/Entwicklungs-/Build-Infrastruktur"}, {"nr": 13, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an Instandhaltungstätigkeiten", "klausel": "6.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Wartung IT-Infrastruktur statt Maschinen"}, {"nr": 14, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an die Arbeitsumgebung", "klausel": "6.4.1", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "reduzierter Umfang bei reiner SW-Entwicklung"}, {"nr": 15, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Überwachung/Lenkung der Arbeitsumgebung", "klausel": "6.4.1", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine produktqualitätsrelevante physische Umgebung"}, {"nr": 16, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an Gesundheit, Sauberkeit und Kleidung des Personals", "klausel": "6.4.1", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "kein physischer Produktkontakt"}, {"nr": 17, "kategorie": "Pflichtdokument", "anforderung": "Regelungen zur Lenkung kontaminierter/potenziell kontaminierter Produkte", "klausel": "6.4.2", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "kein physisches Produkt"}, {"nr": 18, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen zur Kontaminationskontrolle steriler Medizinprodukte", "klausel": "6.4.2", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine sterilen Produkte"}, {"nr": 19, "kategorie": "Pflichtdokument", "anforderung": "Prozesse für Risikomanagement in der Produktrealisierung", "klausel": "7.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "ISO 14971"}, {"nr": 20, "kategorie": "Pflichtdokument", "anforderung": "Regelungen zur Kommunikation mit Kunden", "klausel": "7.2.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 21, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Design und Entwicklung", "klausel": "7.3.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Kopplung an IEC 62304"}, {"nr": 22, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für den Einkauf", "klausel": "7.4.1", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Dienstleister & SOUP statt Material"}, {"nr": 23, "kategorie": "Pflichtdokument", "anforderung": "Verfahren und Methoden zur Lenkung der Produktion", "klausel": "7.5.1", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "„Produktion“ = Build & Release"}, {"nr": 24, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an die Sauberkeit des Produkts", "klausel": "7.5.2", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "kein physisches Produkt"}, {"nr": 25, "kategorie": "Pflichtdokument", "anforderung": "Anforderungen an Installation und Abnahmekriterien zur Installationsverifizierung", "klausel": "7.5.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Software-Installation/Deployment beim Kunden"}, {"nr": 26, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Servicetätigkeiten an Medizinprodukten", "klausel": "7.5.4", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Support & Software-Wartung"}, {"nr": 27, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Validierung von Prozessen", "klausel": "7.5.6", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Build-/Deploy-Pipeline, automatisierte Prozesse"}, {"nr": 28, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Validierung von Sterilisationsprozessen", "klausel": "7.5.7", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine sterilen Produkte"}, {"nr": 29, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Produktidentifikation", "klausel": "7.5.8", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Version, Build-Nr., UDI"}, {"nr": 30, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Rückverfolgbarkeit", "klausel": "7.5.9.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Installed Base je Kunde/Version — hohe Relevanz WiCare Doc"}, {"nr": 31, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Erhaltung der Produktkonformität", "klausel": "7.5.11", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Integrität der Auslieferung (Signatur, Checksummen)"}, {"nr": 32, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Überwachungs- und Messmittel", "klausel": "7.6", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine physischen Messmittel; SW-Tools über 4.1.6"}, {"nr": 33, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Einholung von Kundenrückmeldungen", "klausel": "8.2.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 34, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Reklamationsbearbeitung", "klausel": "8.2.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 35, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für interne Audits", "klausel": "8.2.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 36, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Lenkung nichtkonformer Produkte", "klausel": "8.3.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 37, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Herausgabe von Sicherheitsanweisungen (Advisory Notices)", "klausel": "8.3.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "FSCA/FSN"}, {"nr": 38, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Nacharbeit", "klausel": "8.3.4", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "Für reine Software nicht zutreffend; Behebung von Software-Mängeln erfolgt gesteuert über Bugfix-/Patch-Management gemäss IEC 62304 Klausel 8/9 in SOP 27 & SOP 29."}, {"nr": 39, "kategorie": "Pflichtdokument", "anforderung": "Verfahren zur Datenanalyse", "klausel": "8.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 40, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Korrekturmassnahmen", "klausel": "8.5.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 41, "kategorie": "Pflichtdokument", "anforderung": "Verfahren für Vorbeugemassnahmen", "klausel": "8.5.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}]}, {"section": "Pflichtaufzeichnungen", "items": [{"nr": 42, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zur Validierung von (QMS-)Software", "klausel": "4.1.6, 7.6", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 43, "kategorie": "Pflichtaufzeichnung", "anforderung": "Medizinprodukteakte (Medical Device File)", "klausel": "4.2.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "je Produkt/Produktfamilie"}, {"nr": 44, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Managementbewertung", "klausel": "5.6.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 45, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Ausbildung, Schulung, Fähigkeiten und Erfahrung", "klausel": "6.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 46, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Instandhaltungstätigkeiten", "klausel": "6.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "IT-Wartung"}, {"nr": 47, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Risikomanagement-Aktivitäten", "klausel": "7.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 48, "kategorie": "Pflichtaufzeichnung", "anforderung": "Ergebnisse der Planung der Produktrealisierung", "klausel": "7.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 49, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Ergebnissen/Massnahmen der Bewertung produktbezogener Anforderungen", "klausel": "7.2.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Entsteht im Angebots-/Vertragsprozess — kein dokumentiertes Verfahren gefordert (Entscheid v0.5 bleibt bestehen)"}, {"nr": 50, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen über Änderungen der Produktanforderungen", "klausel": "7.2.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Über Anforderungsmanagement/Änderungslenkung (SOP 21, 10) abgedeckt"}, {"nr": 51, "kategorie": "Pflichtaufzeichnung", "anforderung": "Planungsdokumente für Design und Entwicklung", "klausel": "7.3.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 52, "kategorie": "Pflichtaufzeichnung", "anforderung": "Design- und Entwicklungs-Inputs", "klausel": "7.3.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 53, "kategorie": "Pflichtaufzeichnung", "anforderung": "Design- und Entwicklungs-Outputs", "klausel": "7.3.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 54, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Design- und Entwicklungsreviews", "klausel": "7.3.5", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 55, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Ergebnissen/Schlussfolgerungen der Verifizierung", "klausel": "7.3.6", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 56, "kategorie": "Pflichtaufzeichnung", "anforderung": "Validierungspläne für Design und Entwicklung", "klausel": "7.3.7", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 57, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Ergebnissen/Schlussfolgerungen der Validierung", "klausel": "7.3.7", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 58, "kategorie": "Pflichtaufzeichnung", "anforderung": "Ergebnisse/Schlussfolgerungen des Design-Transfers", "klausel": "7.3.8", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Transfer Entwicklung → Release/Betrieb"}, {"nr": 59, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen über Design- und Entwicklungsänderungen", "klausel": "7.3.9", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 60, "kategorie": "Pflichtaufzeichnung", "anforderung": "Design- und Entwicklungsakte", "klausel": "7.3.10", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 61, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Bewertung/Auswahl/Überwachung/Neubewertung von Lieferanten", "klausel": "7.4.1", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Dienstleister & SOUP-Lieferanten"}, {"nr": 62, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Verifizierung beschaffter Produkte", "klausel": "7.4.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "SOUP-/Komponentenprüfung"}, {"nr": 63, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnung je Medizinprodukt oder Charge", "klausel": "7.5.1", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Release-Record je Version/Build"}, {"nr": 64, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Installation und Installationsverifizierung", "klausel": "7.5.3", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Deployment-Protokolle/Abnahmen"}, {"nr": 65, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Servicetätigkeiten", "klausel": "7.5.4", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Support-/Wartungstickets"}, {"nr": 66, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Sterilisationsprozessparameter", "klausel": "7.5.5", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine sterilen Produkte"}, {"nr": 67, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Ergebnissen/Schlussfolgerungen der Prozessvalidierung", "klausel": "7.5.6", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Pipeline-/Toolvalidierung"}, {"nr": 68, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zur Validierung steriler Medizinprodukte", "klausel": "7.5.7", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine sterilen Produkte"}, {"nr": 69, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Rückverfolgbarkeit", "klausel": "7.5.9.2", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Installed Base: Kunde ↔ Version"}, {"nr": 70, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Name/Adresse des Versand-Empfängers", "klausel": "7.5.9.2", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Auslieferungs-/Bereitstellungsnachweis je Kunde"}, {"nr": 71, "kategorie": "Pflichtaufzeichnung", "anforderung": "Bericht an den Kunden über Änderungen an dessen Eigentum", "klausel": "7.5.10", "anwendbarkeit": "anwendbar (angepasst)", "ref": null, "bemerkung": "Kundendaten/-datenbanken als Kundeneigentum"}, {"nr": 72, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Kalibrierung/Verifizierung von Prüfmitteln", "klausel": "7.6", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine physischen Prüfmittel"}, {"nr": 73, "kategorie": "Pflichtaufzeichnung", "anforderung": "Bericht über Kundenrückmeldungen", "klausel": "8.2.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 74, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Reklamationsbearbeitung", "klausel": "8.2.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 75, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen über Meldungen an Behörden", "klausel": "8.2.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Swissmedic / EU-Behörden"}, {"nr": 76, "kategorie": "Pflichtaufzeichnung", "anforderung": "Internes Auditprogramm/-plan", "klausel": "8.2.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 77, "kategorie": "Pflichtaufzeichnung", "anforderung": "Interner Auditbericht", "klausel": "8.2.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 78, "kategorie": "Pflichtaufzeichnung", "anforderung": "Nachweis der Produktkonformität mit den Annahmekriterien", "klausel": "8.2.6", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Testreports je Release"}, {"nr": 79, "kategorie": "Pflichtaufzeichnung", "anforderung": "Identität der Person, die die Produktfreigabe autorisiert", "klausel": "8.2.6", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": "Release-Freigabe"}, {"nr": 80, "kategorie": "Pflichtaufzeichnung", "anforderung": "Identität des Personals bei Prüfung/Test implantierbarer Medizinprodukte", "klausel": "8.2.6", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "keine Implantate"}, {"nr": 81, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnung von Nichtkonformitäten", "klausel": "8.3.1", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 82, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Sonderfreigaben inkl. autorisierender Person", "klausel": "8.3.2", "anwendbarkeit": "anwendbar (angepasst)", "ref": "SOP 24, SOP 27", "bemerkung": "Geregelt als Freigabe mit dokumentierten, risikobewerteten Restanomalien (Known Anomalies) vor Release."}, {"nr": 83, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Massnahmen bei Sicherheitsanweisungen (Advisory Notices)", "klausel": "8.3.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 84, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen über Nacharbeit", "klausel": "8.3.4", "anwendbarkeit": "n.z. (begründen)", "ref": null, "bemerkung": "Für reine Software nicht zutreffend; Behebung von Software-Mängeln erfolgt gesteuert über Bugfix-/Patch-Management gemäss IEC 62304 Klausel 8/9 in SOP 27 & SOP 29."}, {"nr": 85, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen der Ergebnisse von Datenanalysen", "klausel": "8.4", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 86, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Korrekturmassnahmen", "klausel": "8.5.2", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}, {"nr": 87, "kategorie": "Pflichtaufzeichnung", "anforderung": "Aufzeichnungen zu Vorbeugemassnahmen", "klausel": "8.5.3", "anwendbarkeit": "anwendbar", "ref": null, "bemerkung": null}]}, {"section": "Nicht obligatorische Dokumente (Empfehlung)", "items": [{"nr": 88, "kategorie": "optional", "anforderung": "Verfahren zur Messung der Kundenzufriedenheit", "klausel": "5.2", "anwendbarkeit": "anwendbar", "ref": "SOP 13, SOP 40", "bemerkung": null}, {"nr": 89, "kategorie": "optional", "anforderung": "Verfahren zur Ermittlung regulatorischer und Kundenanforderungen", "klausel": "5.2", "anwendbarkeit": "anwendbar", "ref": "SOP 13, SOP 47", "bemerkung": "empfohlen wegen CH/EU-Doppelpfad"}, {"nr": 90, "kategorie": "optional", "anforderung": "Verfahren zur Planung der Produktrealisierung", "klausel": "7.1", "anwendbarkeit": "anwendbar", "ref": "SOP 18, SOP 1 (QM-Handbuch)", "bemerkung": null}, {"nr": 91, "kategorie": "optional", "anforderung": "Qualitätsplan", "klausel": "7.1", "anwendbarkeit": "anwendbar", "ref": "SOP 18, SOP 1 (QM-Handbuch)", "bemerkung": null}, {"nr": 92, "kategorie": "optional", "anforderung": "Vertriebsverfahren", "klausel": "7.2", "anwendbarkeit": "anwendbar (angepasst)", "ref": "SOP 13, SOP 34", "bemerkung": "Inkl. Claims-Prüfung nach MDR Art. 7 (SOP 34); Schnittstelle RPB-Selbstdeklaration/Marketingaussagen beachten."}]}], "normSections": [{"section": "ISO 13485:2016 — Qualitätsmanagementsysteme für Medizinprodukte", "items": [{"regelwerk": "ISO 13485:2016", "klausel": "4.1.1", "kurz": "Rollen der Organisation in der Lieferkette festlegen und dokumentieren (Hersteller etc.)", "sopnr": "3", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "4.1.5", "kurz": "Ausgelagerte Prozesse lenken; schriftliche Qualitätsvereinbarungen mit Partnern", "sopnr": "12", "zuordnung": "zugeordnet", "bemerkung": "Hosting, RAISoft, Gruppen-Dienstleistungen"}, {"regelwerk": "ISO 13485:2016", "klausel": "4.1.6", "kurz": "Anwendung von Software im QMS validieren (proportional zum Risiko)", "sopnr": "16", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "4.2.1", "kurz": "QMS-Dokumentation: Handbuch, Qualitätspolitik, Qualitätsziele", "sopnr": "1, 2", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "4.2.3", "kurz": "Medizinprodukteakte je Produkt/Produktfamilie führen", "sopnr": "35", "zuordnung": "zugeordnet", "bemerkung": "Inhaltlich deckungsgleich mit Technischer Dokumentation organisieren"}, {"regelwerk": "ISO 13485:2016", "klausel": "4.2.4", "kurz": "Lenkung interner und externer Dokumente (Freigabe, Revision, Verteilung)", "sopnr": "4, 47", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "4.2.5", "kurz": "Lenkung von Aufzeichnungen inkl. Aufbewahrungsfristen", "sopnr": "5", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "5.2", "kurz": "Kunden- und regulatorische Anforderungen ermitteln und erfüllen", "sopnr": "13, 40, 47", "zuordnung": "zugeordnet", "bemerkung": "Entscheid v0.8: via Feedback/Reklamation (13), PMS (40) und Regulatory Intelligence (47)"}, {"regelwerk": "ISO 13485:2016", "klausel": "5.5.1", "kurz": "Verantwortlichkeiten und Befugnisse festlegen und kommunizieren", "sopnr": "3", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "5.6.1", "kurz": "Regelmässige Managementbewertung des QMS", "sopnr": "6", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "6.2", "kurz": "Kompetenz sicherstellen: Schulung, Bewusstsein, Nachweise", "sopnr": "11", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "6.3", "kurz": "Infrastruktur bereitstellen und instand halten", "sopnr": "17", "zuordnung": "zugeordnet", "bemerkung": "Für SW: Entwicklungs-, Build- und Betriebsumgebungen"}, {"regelwerk": "ISO 13485:2016", "klausel": "6.4.1", "kurz": "Arbeitsumgebung festlegen, soweit produktrelevant", "sopnr": "1", "zuordnung": "teilweise zugeordnet", "bemerkung": "Reduzierter Umfang; Begründung im QM-Handbuch"}, {"regelwerk": "ISO 13485:2016", "klausel": "6.4.2", "kurz": "Kontrolle kontaminierter Produkte / Sterilität", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Kein physisches Produkt — Ausschluss begründen"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.1", "kurz": "Produktrealisierung planen; Risikomanagement über den Lebenszyklus", "sopnr": "18, 32", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.2.2", "kurz": "Produktbezogene Anforderungen bewerten; Ergebnisse der Bewertung und Anforderungsänderungen aufzeichnen — nur Aufzeichnungen gefordert, kein dokumentiertes Verfahren", "sopnr": "21, 10", "zuordnung": "zugeordnet", "bemerkung": "Entscheid v0.5/v0.6: keine eigene SOP — Aufzeichnungen entstehen im Angebots-/Vertragsprozess sowie über Anforderungsmanagement/Änderungslenkung (SOP 21, 10); vgl. 13485-Gap Nr. 49/50"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.2.3", "kurz": "Kommunikation mit Kunden inkl. Rückmeldungen und Warnhinweisen", "sopnr": "13", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.1", "kurz": "Dokumentiertes Verfahren für Design und Entwicklung", "sopnr": "18", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.2", "kurz": "Entwicklungsplanung (Phasen, Reviews, Verantwortliche)", "sopnr": "18, 19", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.3", "kurz": "Entwicklungs-Inputs festlegen (funktional, Sicherheit, regulatorisch, Usability)", "sopnr": "21", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.4", "kurz": "Entwicklungs-Outputs dokumentieren und gegen Inputs prüfbar machen", "sopnr": "19, 22", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.5", "kurz": "Systematische Entwicklungsreviews an definierten Punkten", "sopnr": "31", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.6", "kurz": "Verifizierung: Output erfüllt Input (mit Plänen und Aufzeichnungen)", "sopnr": "25, 22", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.7", "kurz": "Validierung: Produkt erfüllt Zweckbestimmung/Anwenderbedürfnis", "sopnr": "26", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.8", "kurz": "Design-Transfer in die 'Produktion' (SW: Release/Betrieb)", "sopnr": "24", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.9", "kurz": "Entwicklungsänderungen lenken, bewerten, verifizieren", "sopnr": "10, 29", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.3.10", "kurz": "Entwicklungsakte je Produkttyp führen", "sopnr": "35", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.4.1", "kurz": "Lieferanten bewerten, auswählen, überwachen", "sopnr": "12, 28", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.4.3", "kurz": "Beschaffte Produkte/Leistungen verifizieren", "sopnr": "28", "zuordnung": "zugeordnet", "bemerkung": "SOUP-/Komponentenprüfung"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.1", "kurz": "Produktion unter beherrschten Bedingungen (SW: Build & Release)", "sopnr": "24", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.2", "kurz": "Sauberkeit des Produkts", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Kein physisches Produkt"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.3", "kurz": "Installation und Verifizierung der Installation inkl. Abnahmekriterien", "sopnr": "30", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.4", "kurz": "Servicetätigkeiten inkl. Auswertung als mögliche Reklamationsquelle", "sopnr": "29", "zuordnung": "zugeordnet", "bemerkung": "Support-/Wartungstickets systematisch auswerten"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.5", "kurz": "Sterilisationsprozessparameter aufzeichnen", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Keine sterilen Produkte"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.6", "kurz": "Prozesse validieren, deren Ergebnis nicht vollständig verifizierbar ist", "sopnr": "16, 24", "zuordnung": "zugeordnet", "bemerkung": "Build-/Deploy-Pipeline, Toolchain"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.7", "kurz": "Validierung von Sterilisationsprozessen", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Keine sterilen Produkte"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.8", "kurz": "Produktidentifikation über die Realisierung hinweg", "sopnr": "24, 43", "zuordnung": "zugeordnet", "bemerkung": "Version, Build-Nr., UDI"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.9", "kurz": "Rückverfolgbarkeit inkl. Vertriebs-/Auslieferungsaufzeichnungen", "sopnr": "24, 30", "zuordnung": "teilweise zugeordnet", "bemerkung": "Installed-Base-Register (Kunde ↔ Version) explizit verankern — hohe Relevanz WiCare Doc Altbestand"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.10", "kurz": "Eigentum des Kunden schützen und Vorfälle melden", "sopnr": "56", "zuordnung": "zugeordnet", "bemerkung": "Kundendatenbanken/Patientendaten als Kundeneigentum"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.5.11", "kurz": "Konformität des Produkts bei Lagerung/Auslieferung erhalten", "sopnr": "24", "zuordnung": "zugeordnet", "bemerkung": "Integrität der Auslieferung: Signatur, Checksummen"}, {"regelwerk": "ISO 13485:2016", "klausel": "7.6", "kurz": "Überwachungs- und Messmittel lenken und kalibrieren", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Keine physischen Prüfmittel; SW-Tools über 4.1.6 (SOP 16)"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.2.1", "kurz": "Rückmeldungen aus Produktion und Feld systematisch einholen", "sopnr": "13, 40", "zuordnung": "zugeordnet", "bemerkung": "Feedback als PMS-Input"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.2.2", "kurz": "Reklamationen bearbeiten, bewerten, ggf. melden", "sopnr": "13", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.2.3", "kurz": "Meldungen an Regulierungsbehörden gemäss anwendbarem Recht", "sopnr": "42", "zuordnung": "zugeordnet", "bemerkung": "Swissmedic / EU-Behörden"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.2.4", "kurz": "Interne Audits planen, durchführen, nachverfolgen", "sopnr": "7", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.2.6", "kurz": "Produktkonformität prüfen; Freigabe nur durch autorisierte Person", "sopnr": "25, 24", "zuordnung": "zugeordnet", "bemerkung": "Release-Freigabe dokumentieren"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.3.1", "kurz": "Nichtkonforme Produkte identifizieren und lenken", "sopnr": "9", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.3.2", "kurz": "Sonderfreigabe nur begründet und autorisiert", "sopnr": "9, 24, 27", "zuordnung": "zugeordnet", "bemerkung": "Entscheid v0.8: Sonderfreigabe = Release mit dokumentierten, risikobewerteten Known Anomalies (SOP 24, 27)"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.3.3", "kurz": "Sicherheitsanweisungen im Feld herausgeben (Advisory Notices)", "sopnr": "15", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.3.4", "kurz": "Nacharbeit lenken und dokumentieren", "sopnr": "—", "zuordnung": "n.z.", "bemerkung": "Entscheid v0.8: für reine Software n.z. — Mängelbehebung über Bugfix-/Patch-Management gem. IEC 62304 Kap. 8/9 (SOP 27, 29); konsistent zu 13485-Gap"}, {"regelwerk": "ISO 13485:2016", "klausel": "8.4", "kurz": "Daten analysieren zur Eignung und Wirksamkeit des QMS", "sopnr": "14", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.5.2", "kurz": "Korrekturmassnahmen: Ursachen beseitigen, Wirksamkeit prüfen", "sopnr": "8", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "ISO 13485:2016", "klausel": "8.5.3", "kurz": "Vorbeugemassnahmen gegen potenzielle Nichtkonformitäten", "sopnr": "8", "zuordnung": "zugeordnet", "bemerkung": null}]}, {"section": "IEC 62304 — Software-Lebenszyklus-Prozesse (nicht harmonisiert → State-of-the-Art-Begründung nötig)", "items": [{"regelwerk": "IEC 62304", "klausel": "4.3", "kurz": "Software-Safety-Klassifizierung (A/B/C) je System/Item festlegen und begründen", "sopnr": "19", "zuordnung": "zugeordnet", "bemerkung": "Primärer Kostentreiber — früh entscheiden; Klassifizierungslogik dokumentieren"}, {"regelwerk": "IEC 62304", "klausel": "5.1", "kurz": "Software-Entwicklungsplanung (Prozesse, Deliverables, Standards, Tools)", "sopnr": "18, 19", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "5.2", "kurz": "Software-Anforderungsanalyse inkl. Risiko-Kontrollmassnahmen als Anforderungen", "sopnr": "21", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "5.3", "kurz": "Software-Architektur festlegen (Items, Schnittstellen, SOUP-Einbindung, Segregation)", "sopnr": "20", "zuordnung": "zugeordnet", "bemerkung": "Segregation MD-/Nicht-MD-Module = Scope-Hebel"}, {"regelwerk": "IEC 62304", "klausel": "5.4", "kurz": "Detailliertes Design der Software-Units", "sopnr": "20", "zuordnung": "teilweise zugeordnet", "bemerkung": "Detailtiefe abhängig von Safety-Klasse (bei C zwingend)"}, {"regelwerk": "IEC 62304", "klausel": "5.5", "kurz": "Implementierung und Verifikation der Units", "sopnr": "25", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "5.6", "kurz": "Software-Integration und Integrationstests", "sopnr": "25", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "5.7", "kurz": "Software-Systemtest gegen die Anforderungen", "sopnr": "25, 22", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "5.8", "kurz": "Software-Release: bekannte Anomalien bewerten, Version archivieren", "sopnr": "24", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "6", "kurz": "Software-Wartung: Analyse von Problemmeldungen, Änderungsimplementierung", "sopnr": "29", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "7", "kurz": "Software-Risikomanagementprozess (gefährdungsbeitragende Software-Items)", "sopnr": "32, 20", "zuordnung": "zugeordnet", "bemerkung": "Schnittstelle zu ISO 14971"}, {"regelwerk": "IEC 62304", "klausel": "8", "kurz": "Konfigurationsmanagement inkl. SOUP-Identifikation (8.1.2)", "sopnr": "23, 28", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "IEC 62304", "klausel": "9", "kurz": "Problemlösungsprozess (Erfassung, Bewertung, Trend, Rückmeldung)", "sopnr": "27", "zuordnung": "zugeordnet", "bemerkung": null}]}, {"section": "Weitere Produkt-/Prozessnormen", "items": [{"regelwerk": "ISO 14971", "klausel": "gesamt", "kurz": "Risikomanagement über den Produktlebenszyklus: Plan, Analyse, Bewertung, Massnahmen, Bericht, Post-Market-Rückkopplung", "sopnr": "32", "zuordnung": "zugeordnet", "bemerkung": "Harmonisiert (EN ISO 14971)"}, {"regelwerk": "IEC 62366-1", "klausel": "gesamt", "kurz": "Usability Engineering: Use-Spezifikation, gefährdungsbezogene Nutzungsszenarien, formative/summative Evaluation", "sopnr": "33", "zuordnung": "zugeordnet", "bemerkung": "Nicht harmonisiert → State-of-the-Art-Begründung"}, {"regelwerk": "IEC 81001-5-1", "klausel": "gesamt", "kurz": "Security-Aktivitäten im Software-Lebenszyklus: Anforderungen, Threat Modeling, Tests, Vulnerability- und Incident-Handling", "sopnr": "51, 52, 53, 54", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "EN 82304-1", "klausel": "gesamt", "kurz": "Produktsicherheit von Health Software (Produktebene, Begleitinformationen, Validierung)", "sopnr": "26, 35", "zuordnung": "teilweise zugeordnet", "bemerkung": "Anwendbarkeit für WiCare klären"}]}, {"section": "MDR (EU) 2017/745", "items": [{"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 7", "kurz": "Verbot irreführender Angaben zu Zweckbestimmung, Leistung und Nutzen (Claims) in Kennzeichnung, IFU und Werbung", "sopnr": "34", "zuordnung": "zugeordnet", "bemerkung": "Claims Management & formale Freigabe von Marketing-/Vertriebsaussagen (SOP 34); Bezug RPB-Selbstdeklaration"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 10", "kurz": "Allgemeine Herstellerpflichten (QMS, Risikomanagement, Tech-Doku, PMS)", "sopnr": "1 ff.", "zuordnung": "zugeordnet", "bemerkung": "Wird durch das QMS-Gesamtsystem erfüllt"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 11–14", "kurz": "Pflichten der Wirtschaftsakteure: Bevollmächtigter, Importeur, Händler", "sopnr": "45", "zuordnung": "zugeordnet", "bemerkung": "CH-Hersteller: EU-Bevollmächtigter erforderlich"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 15", "kurz": "Für Regulierungsvorschriften verantwortliche Person (PRRC)", "sopnr": "3", "zuordnung": "zugeordnet", "bemerkung": "KMU-Erleichterung: extern/dauerhaft verfügbar möglich"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 19 / Anh. IV", "kurz": "EU-Konformitätserklärung erstellen und aktuell halten", "sopnr": "37", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 27 / Anh. VI", "kurz": "UDI-System: Basic UDI-DI, UDI-DI/PI; Software-Spezifika Anh. VI Teil C 6.5", "sopnr": "43", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 29–31", "kurz": "Registrierung von Produkten und Akteuren (EUDAMED)", "sopnr": "44", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 52 / Anh. IX", "kurz": "Konformitätsbewertungsverfahren mit Benannter Stelle (Klasse IIa+)", "sopnr": "36, 49", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 61 / Anh. XIV", "kurz": "Klinische Bewertung: Plan, Durchführung, Bericht; klinischer Nutzen", "sopnr": "38", "zuordnung": "zugeordnet", "bemerkung": "Für MDSW: MDCG 2020-1"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. XIV Teil B", "kurz": "PMCF-Plan und -Auswertung als Teil der klinischen Bewertung", "sopnr": "39", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 83–85", "kurz": "Post-Market-Surveillance-System, -Plan und -Bericht", "sopnr": "40", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 86", "kurz": "PSUR (Klasse IIa: Aktualisierung mind. alle zwei Jahre)", "sopnr": "41", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Art. 87–89", "kurz": "Vigilance: Meldung schwerwiegender Vorkommnisse und FSCA", "sopnr": "42, 15", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. I (GSPR)", "kurz": "Grundlegende Sicherheits- und Leistungsanforderungen inkl. 17 (Software) und 23 (Kennzeichnung)", "sopnr": "35", "zuordnung": "teilweise zugeordnet", "bemerkung": "GSPR-Checkliste als eigenes Arbeitsdokument der Tech-Doku anlegen; GSPR 17.1 Abgrenzung Audit-Trail vs. Datenschutz beachten"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. I 14.1/14.2", "kurz": "Kompatibilität und Interoperabilität mit anderen Produkten/Systemen: zuverlässig, sicher, verifiziert", "sopnr": "20", "zuordnung": "zugeordnet", "bemerkung": "Externe Schnittstellen & Interoperabilität (HL7/FHIR/REST-APIs, u. a. RAISoft) in SOP 20 verankert"}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. I Kap. III", "kurz": "Kennzeichnung und Gebrauchsanweisung (inkl. eIFU-Optionen)", "sopnr": "50", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. II / III", "kurz": "Struktur der Technischen Dokumentation und der PMS-Dokumentation", "sopnr": "35", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDR (EU) 2017/745", "klausel": "Anh. VIII Regel 11", "kurz": "Klassifizierungsregel für Software (IIa/IIb/III nach Entscheidungsrelevanz)", "sopnr": "34", "zuordnung": "zugeordnet", "bemerkung": "Über Zweckbestimmung + MDSW-Screening gesteuert; MDCG 2021-24"}]}, {"section": "MepV / Swissmedic (Schweiz)", "items": [{"regelwerk": "MepV (SR 812.213) / Swissmedic", "klausel": "Art. 16", "kurz": "Sprachanforderungen Produktinformation (D/F/I bzw. Erleichterungen für Fachanwender)", "sopnr": "50", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MepV (SR 812.213) / Swissmedic", "klausel": "Art. 21 ff.", "kurz": "Konformitätsbewertung; Anerkennung EU-Bescheinigungen im CH-Recht", "sopnr": "36", "zuordnung": "zugeordnet", "bemerkung": "Suspendiertes MRA: EU-NB-Zertifikat bleibt Basis für CH-Inverkehrbringen"}, {"regelwerk": "MepV (SR 812.213) / Swissmedic", "klausel": "Art. 66", "kurz": "Meldepflichten an Swissmedic (Vorkommnisse, FSCA)", "sopnr": "42", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MepV (SR 812.213) / Swissmedic", "klausel": "swissdamed", "kurz": "Registrierung von Akteuren und Produkten in der CH-Datenbank (Pflicht ab 07/2026, Nachfrist Ende 2026)", "sopnr": "44", "zuordnung": "zugeordnet", "bemerkung": "Statusklärung läuft — offener Punkt"}, {"regelwerk": "MepV (SR 812.213) / Swissmedic", "klausel": "MB MU600", "kurz": "Swissmedic-Merkblatt: Pflichten der Wirtschaftsakteure in der Schweiz", "sopnr": "45", "zuordnung": "zugeordnet", "bemerkung": "Referenzdokument im Projektordner"}]}, {"section": "Datenschutz Schweiz", "items": [{"regelwerk": "revDSG / DSV", "klausel": "revDSG", "kurz": "Datenschutzrechtliche Pflichten bei Bearbeitung von Personendaten (inkl. besonders schützenswerte Gesundheitsdaten)", "sopnr": "56", "zuordnung": "zugeordnet", "bemerkung": "Markt-/Rechtsanforderung — nicht in den MD-Scope ziehen"}, {"regelwerk": "revDSG / DSV", "klausel": "Art. 4 DSV", "kurz": "Protokollierungspflicht bei automatisierter Bearbeitung besonders schützenswerter Daten (Lese-Zugriffe)", "sopnr": "56", "zuordnung": "zugeordnet", "bemerkung": "Abgrenzung: Read-Logging = Datenschutz, nicht GSPR 17.1"}]}, {"section": "MDCG-Leitlinien (Auslegung, nicht bindend)", "items": [{"regelwerk": "MDCG-Leitlinien", "klausel": "2019-11", "kurz": "Qualifizierung und Klassifizierung von Software (MDSW-Entscheidungsbaum)", "sopnr": "34", "zuordnung": "zugeordnet", "bemerkung": "Primäre Qualifikationslogik des Projekts"}, {"regelwerk": "MDCG-Leitlinien", "klausel": "2021-24", "kurz": "Leitfaden zur Klassifizierung nach Anh. VIII (inkl. Regel 11)", "sopnr": "34", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDCG-Leitlinien", "klausel": "2020-1", "kurz": "Klinische Evidenz für Software: gültige klinische Assoziation, technische und klinische Leistung", "sopnr": "38", "zuordnung": "zugeordnet", "bemerkung": null}, {"regelwerk": "MDCG-Leitlinien", "klausel": "2019-16", "kurz": "Cybersecurity-Anforderungen über den Produktlebenszyklus", "sopnr": "51, 53", "zuordnung": "zugeordnet", "bemerkung": null}]}], "waves": [{"title": "Welle 1 — Fundament: gelenktes Arbeiten ermöglichen. Abschlusskriterium: Dokumentenlenkung produktiv (Vorlagen, Nummernkreis, Freigabelogik), Rollen benannt — ab jetzt entsteht jedes Dokument gelenkt.", "items": [{"sopnr": "—", "doc": "AKTION: Dokumentenanfrage Harris/Constellation (K2-Originale: Doklenkung, SW-Entwicklung, Tech File, PMS, Vigilance)", "begruendung": "Vor jeder Eigenerstellung — Adaptieren statt Neuschreiben ist der grösste Zeithebel bei Null-Start"}, {"sopnr": "—", "doc": "AKTION: Nummernkreis, Dokumentvorlagen, Ablage-/Freigabewerkzeug festlegen", "begruendung": "Voraussetzung für SOP 4; Taxonomie aus K2-Index adaptieren"}, {"sopnr": 4, "doc": "Dokumentenlenkung", "begruendung": "Erste SOP überhaupt — ohne Dokumentenlenkung entsteht alles Weitere ungelenkt und muss nachgearbeitet werden"}, {"sopnr": 5, "doc": "Lenkung von Aufzeichnungen & Aufbewahrungsfristen", "begruendung": "Zwilling von SOP 4: Aufzeichnungen und Aufbewahrung von Beginn an regeln"}, {"sopnr": 3, "doc": "Rollen & Verantwortlichkeiten der Organisation (inkl. verantwortliche Person Art. 15 MDR)", "begruendung": "Rollen, Befugnisse, PRRC-Frage (Art. 15 MDR) klären — bestimmt, wer freigeben darf"}, {"sopnr": 1, "doc": "Qualitätsmanagement-Handbuch (inkl. begründeter Nichtanwendbarkeiten)", "begruendung": "QM-Handbuch als Skelett anlegen (inkl. begründeter n.z.-Ausschlüsse); wächst mit jeder Welle"}, {"sopnr": 2, "doc": "Qualitätspolitik & Qualitätsziele", "begruendung": "Politik & Ziele — kurz, aber Voraussetzung für Managementbewertung in Welle 3"}, {"sopnr": 11, "doc": "Kompetenz, Schulung & Einarbeitung", "begruendung": "Schulungsnachweise ab Tag 1 erzeugen — rückwirkend nicht herstellbar"}, {"sopnr": 34, "doc": "Zweckbestimmung je Produkt/Modul als gelenktes Dokument", "begruendung": "Läuft bereits (kritischer offener Punkt) — bestimmt MDSW-Scope und damit den Umfang der Wellen 2–3"}]}, {"title": "Welle 2 — Entwicklung absichern: 62304-Prozesse VOR dem nächsten WiCare-Release. Abschlusskriterium: der nächste Release läuft vollständig nach den neuen SOPs — ab hier entsteht verwertbare Prozess-Evidenz statt Nacharbeitslücken.", "items": [{"sopnr": "—", "doc": "AKTION: IEC-62304-Safety-Klassifizierung (B vs. C) je Software-System/-Item entscheiden", "begruendung": "Primärer Kostentreiber; bestimmt Detailtiefe von SOP 19/20/25 — so früh wie möglich"}, {"sopnr": 16, "doc": "Validierung von QMS-/Toolchain-Software (ALM, Ticketing, Build-Tools) — ALM, Git/Source Control, Build/CI-CD", "begruendung": "ZWINGENDER MEILENSTEIN: vor Beginn der Entwicklungsaufzeichnungen abschliessen — nur Aufzeichnungen aus validierten Tools zählen als Evidenz (ISO 13485 4.1.6)"}, {"sopnr": 19, "doc": "Software-Entwicklungsprozedur inkl. Safety-Klassifizierung (A/B/C) je Software-System/-Item", "begruendung": "Kern-SOP des Lebenszyklus inkl. Klassifizierungslogik"}, {"sopnr": 20, "doc": "Software-Architektur & Segregationskonzept (MD- vs. Nicht-MD-Module, Plugin-Grenzen)", "begruendung": "Segregation MD-/Nicht-MD-Module = Scope- und Kostenhebel; Architektur-Review nach 62304-Kriterien"}, {"sopnr": 18, "doc": "Design- & Entwicklungsprozedur (übergeordnet, Projektentwicklung)", "begruendung": "Übergeordneter D&E-Rahmen (13485 7.3) um SOP 19 herum"}, {"sopnr": 21, "doc": "Software-Anforderungsmanagement (Requirements je Produkt/Modul)", "begruendung": "Anforderungsmanagement — Basis für Traceability"}, {"sopnr": 22, "doc": "Traceability-Matrix Anforderung–Risiko–Test je Produkt/Modul", "begruendung": "Traceability Anforderung–Risiko–Test; Detailmatrix aus Screening regenerieren"}, {"sopnr": 23, "doc": "Source Code Control & Konfigurationsmanagement", "begruendung": "Ist weitgehend gelebte Praxis (Git) — dokumentieren, nicht erfinden"}, {"sopnr": 24, "doc": "Software-Release & Versionskontrolle (inkl. Regelung Release-Kopplung MD-/Nicht-MD-Module)", "begruendung": "Release & Versionierung inkl. Regelung der Release-Kopplung MD-/Nicht-MD-Module (bekannter Kostentreiber)"}, {"sopnr": 25, "doc": "Software-Test & Verifikation (Unit/Integration/System)", "begruendung": "Test & Verifikation — gelebte Praxis formalisieren, Testreports als Aufzeichnung"}, {"sopnr": 26, "doc": "Produktvalidierung (Validierung gegen Zweckbestimmung)", "begruendung": "Validierung gegen Zweckbestimmung — braucht Ergebnis aus SOP 34 (Welle 1)"}, {"sopnr": 27, "doc": "Defect-, Anomalie- & Problemlösungsprozess", "begruendung": "Defect-/Anomalie-Prozess — Ticketing existiert, Bewertungslogik (sicherheitsrelevant?) ergänzen"}, {"sopnr": 28, "doc": "SOUP-Management (Angular, .NET, NHibernate, Bibliotheken: Inventar, Bewertung, Überwachung)", "begruendung": "SOUP-Inventar (Angular, .NET, NHibernate …) — Pflicht ab erstem 62304-konformem Release"}, {"sopnr": 10, "doc": "Änderungslenkung (ECO) — produkt- & dokumentübergreifend", "begruendung": "Änderungslenkung (ECO) — Rückgrat für alles ab jetzt"}, {"sopnr": 32, "doc": "Risikomanagement für Medizinprodukte (Plan, Analyse, Bericht; Methodik z. B. FMEA)", "begruendung": "Risikomanagement 14971 — neue Fähigkeit, Schulung/externe Begleitung einplanen; speist SOP 21/22"}, {"sopnr": 29, "doc": "Software-Wartung & Post-Release-Änderungen (inkl. Hotfix-Prozess)", "begruendung": "Wartung & Hotfix — inkl. Auslegungsentscheidung Nacharbeit (8.3.4)"}, {"sopnr": 30, "doc": "Software-Installation / Deployment beim Kunden (inkl. Abnahmekriterien)", "begruendung": "Installation/Deployment mit Abnahmekriterien — Anker für Installed-Base-Register (7.5.9)"}, {"sopnr": 31, "doc": "Design- & Entwicklungsreview", "begruendung": "Design-Reviews an definierten Punkten — leichtgewichtig starten"}, {"sopnr": 52, "doc": "Secure Development Lifecycle (Security-Anforderungen, Threat Modeling, Security-Tests)", "begruendung": "Secure Development (81001-5-1) — in SOP 19/25 integrierbar statt separat"}, {"sopnr": 53, "doc": "Schwachstellen- & Patch-Management (inkl. SOUP-Monitoring, koordinierte Offenlegung)", "begruendung": "Schwachstellen-/Patch-Management — koppelt an SOUP-Inventar (SOP 28)"}]}, {"title": "Welle 3 — QMS leben + Regulatorik/Post-Market. Abschlusskriterium: erste echte Aufzeichnungen aus Audit, Managementbewertung und CAPA liegen vor (NB will gelebtes System sehen — braucht Kalenderzeit!); Tech-Doku-Gerüst und Post-Market-Prozesse stehen.", "items": [{"sopnr": "—", "doc": "AKTION: QMS-Betrieb starten — internes Audit, Managementbewertung, CAPA-Zyklus erstmals durchführen", "begruendung": "Mehrere Monate gelebter Betrieb vor dem Zertifizierungsaudit einplanen — nicht komprimierbar"}, {"sopnr": 6, "doc": "Managementbewertung", "begruendung": "Managementbewertung — erzeugt Pflicht-Aufzeichnung 5.6"}, {"sopnr": 7, "doc": "Internes Audit (inkl. Auditorenqualifikation)", "begruendung": "Internes Audit inkl. Auditorenqualifikation (ggf. extern einkaufen)"}, {"sopnr": 8, "doc": "Korrektur- & Vorbeugemassnahmen (CAPA)", "begruendung": "CAPA — Herzstück Kap. 8; erste Zyklen dokumentieren"}, {"sopnr": 9, "doc": "Lenkung nichtkonformer Produkte", "begruendung": "Nichtkonforme Produkte inkl. Auslegung Sonderfreigabe (8.3.2)"}, {"sopnr": 13, "doc": "Kundenfeedback & Reklamationsbearbeitung", "begruendung": "Feedback & Reklamation — Support-Praxis formalisieren, speist PMS"}, {"sopnr": 15, "doc": "Sicherheitsanweisungen im Feld (FSCA) & Produktrückruf", "begruendung": "FSCA/Rückruf — Prozess muss stehen, bevor das erste Produkt im Markt ist"}, {"sopnr": 12, "doc": "Einkauf & Lieferantenbewertung inkl. Qualitätsvereinbarungen mit Outsourcing-Partnern (Hosting, RAISoft, Gruppen-IT)", "begruendung": "Lieferanten & Qualitätsvereinbarungen (Hosting, RAISoft — offene Verantwortungsteilung hier auflösen)"}, {"sopnr": 35, "doc": "Technische Dokumentation: Struktur, Erstellung & Pflege (Anh. II/III) inkl. Technical-File-Register", "begruendung": "Tech-Doku-Struktur inkl. GSPR-Checkliste als Arbeitsdokument (Lücke aus Normenreferenz)"}, {"sopnr": 36, "doc": "Konformitätsbewertung & CE-Kennzeichnung", "begruendung": "Konformitätsbewertungs-Fahrplan — parallel zu NB-Sondierungsgesprächen"}, {"sopnr": 37, "doc": "EU-Konformitätserklärung", "begruendung": "Konformitätserklärung als Vorlage vorbereiten"}, {"sopnr": 38, "doc": "Klinische Bewertung (CEP/CER, Software-spezifisch)", "begruendung": "Klinische Bewertung (MDCG 2020-1) — neue Fähigkeit, externe Unterstützung realistisch"}, {"sopnr": 39, "doc": "PMCF-Plan & -Auswertung", "begruendung": "PMCF-Plan — aus klinischer Bewertung abgeleitet"}, {"sopnr": 40, "doc": "Post-Market Surveillance: Plan & Bericht", "begruendung": "PMS-System/-Plan — sammelt ab Markteintritt"}, {"sopnr": 41, "doc": "PSUR-Erstellung (Klasse IIa: mind. alle 2 Jahre)", "begruendung": "PSUR-Prozedur (IIa: 2-Jahres-Rhythmus) — Vorlage genügt zunächst"}, {"sopnr": 42, "doc": "Vigilance & Meldewesen: Swissmedic (CH) und EU-Mitgliedstaaten", "begruendung": "Vigilance CH (Swissmedic) + EU — meldefähig sein vor Inverkehrbringen als MP"}, {"sopnr": 43, "doc": "UDI-Implementierung für Software (Basic UDI-DI, UDI-DI/PI, Darstellung im Produkt)", "begruendung": "UDI-Konzept für Software (Anh. VI Teil C 6.5)"}, {"sopnr": 44, "doc": "Registrierung swissdamed (Pflicht ab 07/2026) & EUDAMED", "begruendung": "swissdamed (Pflicht seit 07/2026, Nachfrist Ende 2026 — Statusklärung prioritär!) + EUDAMED"}, {"sopnr": 45, "doc": "Wirtschaftsakteure-Setup: EU-Bevollmächtigter, Importeure/Händler EU", "begruendung": "EU-Bevollmächtigter & Wirtschaftsakteure-Setup — Vorlauf für Verträge einplanen"}, {"sopnr": 50, "doc": "Kennzeichnung & Gebrauchsanweisung (eIFU; Sprachanforderungen CH: D/F/I)", "begruendung": "Kennzeichnung/IFU inkl. CH-Sprachanforderungen (D/F/I)"}, {"sopnr": 33, "doc": "Gebrauchstauglichkeit / Usability Engineering (Use-Spezifikation, formative & summative Evaluation)", "begruendung": "Usability 62366-1 — formative Aktivitäten früh, summative vor Einreichung"}, {"sopnr": 51, "doc": "Informationssicherheits-Politik & ISMS-Grundgerüst (Policies-Set)", "begruendung": "ISMS-Grundgerüst/Policies — K2-IMS-Set als Vorlage besonders geeignet"}, {"sopnr": 54, "doc": "Security-Incident-Response (inkl. Schnittstelle zu Vigilance)", "begruendung": "Security-Incident-Response inkl. Schnittstelle zu Vigilance"}, {"sopnr": 56, "doc": "Umgang mit Patientendaten & Datenschutz revDSG (Auskunftsrecht, Pseudonymisierung/Anonymisierung, Protokollierung nach Art. 4 DSV)", "begruendung": "Patientendaten/revDSG — Abgrenzung zu GSPR 17.1 sauber dokumentieren (Scope-Disziplin)"}]}, {"title": "Welle 4 — Komplettierung & offene Auslegungen. Abschlusskriterium: Normenreferenz ohne offene Lücken — jede Klausel zugeordnet oder begründet ausgeschlossen; Audit-Generalprobe möglich.", "items": [{"sopnr": "—", "doc": "AKTION: Auslegungsentscheidungen treffen — 8.3.2 (Sonderfreigabe), 8.3.4 (Nacharbeit)", "begruendung": "Bewusst entscheiden und begründen statt liegen lassen — Auditor fragt nach der Systematik"}, {"sopnr": 14, "doc": "Datenanalyse (Qualitätskennzahlen)", "begruendung": "Datenanalyse/Kennzahlen — braucht erst Daten aus gelebtem QMS"}, {"sopnr": 17, "doc": "Infrastruktur & IT-Betrieb (Entwicklungs-, Build- & Testumgebungen)", "begruendung": "Infrastruktur-SOP — Ist-Zustand beschreiben"}, {"sopnr": 46, "doc": "Regulatory-Compliance-Strategie (CH/EU-Doppelpfad)", "begruendung": "Regulatory-Strategie als Dokument konsolidieren (CH/EU-Doppelpfad)"}, {"sopnr": 47, "doc": "Lenkung externer Normen & Regulatory Intelligence (MDCG-/Swissmedic-Monitoring, State-of-the-Art-Begründung nicht-harmonisierter Normen)", "begruendung": "Normenlenkung & Regulatory Intelligence inkl. State-of-the-Art-Begründungen (62304, 62366-1)"}, {"sopnr": 48, "doc": "Behördenkommunikation & Regulatory Submissions", "begruendung": "Behördenkommunikation/Submissions"}, {"sopnr": 49, "doc": "Notified-Body-Management (inkl. unangekündigte Audits)", "begruendung": "NB-Management inkl. unangekündigte Audits — spätestens mit NB-Vertrag"}, {"sopnr": 55, "doc": "Zugriffskontrolle & Berechtigungsmanagement (intern & Betriebsumgebungen)", "begruendung": "Zugriffskontrolle/Berechtigungen — Praxis dokumentieren"}, {"sopnr": 57, "doc": "Backup & Wiederherstellung (Entwicklungs- & Betriebsumgebungen)", "begruendung": "Backup & Wiederherstellung — Praxis dokumentieren"}]}]}</script>
+<script>
+(function() {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('qms-data').textContent);
+  var STORAGE_KEY = 'wigasoft-qms-state-v1';
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
+  }
+  var STATE = loadState();
+  STATE.sop = STATE.sop || {};
+  STATE.gap = STATE.gap || {};
+  STATE.norm = STATE.norm || {};
+  STATE.phase = STATE.phase || {};
+
+  function esc(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function statusLabel(v) { return v ? v : '— offen —'; }
+  function statusClass(v) {
+    if (v === 'vorhanden') return 'st-vorhanden';
+    if (v === 'teilweise') return 'st-teilweise';
+    if (v === 'fehlt') return 'st-fehlt';
+    if (v === 'n.z.') return 'st-nz';
+    return '';
+  }
+  function statusScore(v) {
+    if (v === 'vorhanden') return 1;
+    if (v === 'teilweise') return 0.5;
+    return 0;
+  }
+  var STATUS_OPTIONS = ['', 'fehlt', 'teilweise', 'vorhanden', 'n.z.'];
+
+  function statusSelectHTML(id, current) {
+    var opts = STATUS_OPTIONS.map(function(o) {
+      var sel = (o === (current || '')) ? ' selected' : '';
+      return '<option value="' + esc(o) + '"' + sel + '>' + esc(statusLabel(o)) + '</option>';
+    }).join('');
+    return '<select class="status-select ' + statusClass(current) + '" data-role="status" data-id="' + esc(id) + '">' + opts + '</select>';
+  }
+
+  function prioBadge(p) {
+    if (!p) return '';
+    return '<span class="badge prio-' + p + '">Prio ' + p + '</span>';
+  }
+  function herkunftBadge(h) {
+    if (!h) return '';
+    var cls = h === 'K2' ? 'herkunft-k2' : 'herkunft-erg';
+    return '<span class="badge ' + cls + '">' + esc(h) + '</span>';
+  }
+  function appBadge(a) {
+    if (!a) return '';
+    var cls = 'app-nz';
+    if (a.indexOf('angepasst') >= 0) cls = 'app-angepasst';
+    else if (a.indexOf('n.z.') < 0) cls = 'app-anwendbar';
+    return '<span class="badge ' + cls + '">' + esc(a) + '</span>';
+  }
+  function zuBadge(z) {
+    if (!z) return '';
+    var cls = 'zu-nz';
+    if (z === 'zugeordnet') cls = 'zu-zugeordnet';
+    else if (z.indexOf('teilweise') >= 0) cls = 'zu-teilweise';
+    return '<span class="badge ' + cls + '">' + esc(z) + '</span>';
+  }
+
+  // ---------- SOP status map (for cross-referencing in Phasenplan / Normenreferenz) ----------
+  function sopStatusMap() {
+    var map = {};
+    DATA.sopClusters.forEach(function(c) {
+      c.items.forEach(function(it) {
+        var s = (STATE.sop[it.nr] || {}).status || '';
+        map[it.nr] = s;
+      });
+    });
+    return map;
+  }
+
+  // ---------- Dashboard ----------
+  function computeBucket(items, getStatus) {
+    var b = { vorhanden: 0, teilweise: 0, fehlt: 0, offen: 0, nz: 0, total: 0 };
+    items.forEach(function(it) {
+      var s = getStatus(it);
+      b.total++;
+      if (s === 'vorhanden') b.vorhanden++;
+      else if (s === 'teilweise') b.teilweise++;
+      else if (s === 'fehlt') b.fehlt++;
+      else if (s === 'n.z.') b.nz++;
+      else b.offen++;
+    });
+    return b;
+  }
+  function pct(b) {
+    var denom = b.total - b.nz;
+    if (denom <= 0) return 0;
+    return Math.round(100 * (b.vorhanden + 0.5 * b.teilweise) / denom);
+  }
+  function progressBarHTML(b) {
+    var denom = Math.max(b.total, 1);
+    var wV = 100 * b.vorhanden / denom;
+    var wT = 100 * b.teilweise / denom;
+    var wF = 100 * (b.fehlt + b.offen) / denom;
+    return '<div class="progress-bar">' +
+      '<span class="seg-vorhanden" style="width:' + wV + '%"></span>' +
+      '<span class="seg-teilweise" style="width:' + wT + '%"></span>' +
+      '<span class="seg-fehlt" style="width:' + wF + '%"></span>' +
+      '</div>';
+  }
+
+  function renderDashboard() {
+    var allSop = [];
+    DATA.sopClusters.forEach(function(c) { c.items.forEach(function(it) { allSop.push(it); }); });
+    var overall = computeBucket(allSop, function(it) { return (STATE.sop[it.nr] || {}).status; });
+
+    var grid = document.getElementById('stat-grid');
+    grid.innerHTML =
+      '<div class="stat-tile"><div class="stat-num">' + overall.total + '</div><div class="stat-label">SOP-Positionen gesamt</div></div>' +
+      '<div class="stat-tile vorhanden"><div class="stat-num">' + overall.vorhanden + '</div><div class="stat-label">vorhanden</div></div>' +
+      '<div class="stat-tile teilweise"><div class="stat-num">' + overall.teilweise + '</div><div class="stat-label">teilweise</div></div>' +
+      '<div class="stat-tile fehlt"><div class="stat-num">' + overall.fehlt + '</div><div class="stat-label">fehlt</div></div>' +
+      '<div class="stat-tile nz"><div class="stat-num">' + overall.offen + '</div><div class="stat-label">offen (kein Status)</div></div>';
+
+    document.getElementById('nz-note').textContent =
+      'Gesamtfortschritt (vorhanden + 0,5× teilweise, bezogen auf anwendbare Positionen): ' + pct(overall) + '%. ' +
+      (overall.nz ? overall.nz + ' Position(en) als n.z. markiert.' : '');
+
+    var clusterHTML = '';
+    DATA.sopClusters.forEach(function(c) {
+      var b = computeBucket(c.items, function(it) { return (STATE.sop[it.nr] || {}).status; });
+      clusterHTML += '<div class="progress-row"><div>' + esc(c.cluster) + '</div>' +
+        progressBarHTML(b) + '<div class="progress-pct">' + pct(b) + '%</div></div>';
+    });
+    document.getElementById('cluster-progress').innerHTML = clusterHTML;
+
+    var map = sopStatusMap();
+    var waveHTML = '';
+    DATA.waves.forEach(function(w, wi) {
+      var numericItems = w.items.filter(function(it) { return typeof it.sopnr === 'number'; });
+      var b = computeBucket(numericItems, function(it) { return map[it.sopnr]; });
+      var title = (w.title.match(/^Welle \d+[^:.]*/) || [w.title])[0];
+      waveHTML += '<div class="progress-row"><div>' + esc(title) + '</div>' +
+        progressBarHTML(b) + '<div class="progress-pct">' + pct(b) + '%</div></div>';
+    });
+    document.getElementById('wave-progress').innerHTML = waveHTML;
+  }
+
+  // ---------- SOP-Zielliste ----------
+  function fieldHTML(kind, id, key, value, placeholder, type) {
+    type = type || 'text';
+    if (type === 'textarea') {
+      return '<textarea class="field" data-role="' + kind + '" data-id="' + esc(id) + '" data-key="' + key + '" placeholder="' + esc(placeholder||'') + '">' + esc(value) + '</textarea>';
+    }
+    return '<input class="field" type="' + type + '" data-role="' + kind + '" data-id="' + esc(id) + '" data-key="' + key + '" value="' + esc(value) + '" placeholder="' + esc(placeholder||'') + '">';
+  }
+
+  function populateSelectOptions(sel, values) {
+    values.forEach(function(v) {
+      var o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+
+  function renderSop() {
+    var search = document.getElementById('sop-search').value.trim().toLowerCase();
+    var fCluster = document.getElementById('sop-filter-cluster').value;
+    var fPrio = document.getElementById('sop-filter-prio').value;
+    var fStatus = document.getElementById('sop-filter-status').value;
+    var count = 0;
+    var html = '';
+
+    DATA.sopClusters.forEach(function(c) {
+      if (fCluster && c.cluster !== fCluster) return;
+      var rows = '';
+      var shown = 0;
+      c.items.forEach(function(it) {
+        var st = STATE.sop[it.nr] || {};
+        if (fPrio && String(it.prio) !== fPrio) return;
+        if (fStatus !== '' && (st.status || '') !== fStatus) return;
+        if (search) {
+          var hay = (it.doc + ' ' + it.norm + ' ' + it.ref).toLowerCase();
+          if (hay.indexOf(search) === -1) return;
+        }
+        shown++; count++;
+        rows += '<tr>' +
+          '<td class="nr-cell">' + it.nr + '</td>' +
+          '<td class="doc-cell"><div class="doc-title">' + esc(it.doc) + '</div>' +
+          '<div class="doc-meta">' + esc(it.norm) + (it.ref && it.ref !== '—' ? ' · Ref. ' + esc(it.ref) : '') + '</div></td>' +
+          '<td>' + herkunftBadge(it.herkunft) + '</td>' +
+          '<td>' + prioBadge(it.prio) + '</td>' +
+          '<td>' + statusSelectHTML(it.nr, st.status) + '</td>' +
+          '<td class="field-cell">' + fieldHTML('sop', it.nr, 'verantwortlich', st.verantwortlich, 'Person/Rolle') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('sop', it.nr, 'ziel', st.ziel, '', 'date') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('sop', it.nr, 'notiz', st.notiz, 'Bemerkungen…', 'textarea') + '</td>' +
+          '</tr>';
+      });
+      if (!shown) return;
+      var b = computeBucket(c.items, function(it) { return (STATE.sop[it.nr] || {}).status; });
+      html += '<div class="cluster-block"><div class="cluster-head"><span>' + esc(c.cluster) + '</span>' +
+        '<span class="cluster-progress">' + b.vorhanden + '/' + b.total + ' vorhanden · ' + pct(b) + '%</span></div>' +
+        '<table class="data"><thead><tr>' +
+        '<th>Nr.</th><th>SOP / Dokument</th><th>Herkunft</th><th>Prio</th><th>Status</th><th>Verantwortlich</th><th>Zieltermin</th><th>Bemerkungen</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    });
+
+    document.getElementById('sop-content').innerHTML = html || '<p class="hint-text">Keine Treffer.</p>';
+    document.getElementById('sop-count').textContent = count + ' von 57 Positionen';
+  }
+
+  // ---------- 13485-Gap ----------
+  function anwendbarkeitFilterMatch(val, filter) {
+    if (!filter) return true;
+    if (filter === 'nz') return val.indexOf('n.z.') >= 0;
+    if (filter === 'angepasst') return val.indexOf('angepasst') >= 0;
+    if (filter === 'anwendbar') return val.indexOf('n.z.') < 0 && val.indexOf('angepasst') < 0;
+    return true;
+  }
+
+  function renderGap() {
+    var search = document.getElementById('gap-search').value.trim().toLowerCase();
+    var fKat = document.getElementById('gap-filter-kategorie').value;
+    var fApp = document.getElementById('gap-filter-anwendbarkeit').value;
+    var fStatus = document.getElementById('gap-filter-status').value;
+    var count = 0;
+    var html = '';
+
+    DATA.gapSections.forEach(function(sec) {
+      var rows = '';
+      var shown = 0;
+      sec.items.forEach(function(it) {
+        var kat = it.kategorie === 'optional' ? 'optional' : it.kategorie;
+        if (fKat && kat !== fKat) return;
+        if (!anwendbarkeitFilterMatch(it.anwendbarkeit, fApp)) return;
+        var st = STATE.gap[it.nr] || {};
+        if (fStatus !== '' && (st.status || '') !== fStatus) return;
+        if (search && it.anforderung.toLowerCase().indexOf(search) === -1) return;
+        shown++; count++;
+        var refDefault = it.ref || '';
+        var notizDefault = it.bemerkung || '';
+        rows += '<tr>' +
+          '<td class="nr-cell">' + it.nr + '</td>' +
+          '<td class="doc-cell"><div class="doc-title">' + esc(it.anforderung) + '</div>' +
+          '<div class="doc-meta">ISO 13485 · ' + esc(it.klausel) + '</div></td>' +
+          '<td>' + appBadge(it.anwendbarkeit) + '</td>' +
+          '<td>' + statusSelectHTML('g' + it.nr, st.status) + '</td>' +
+          '<td class="field-cell">' + fieldHTML('gap', it.nr, 'ref', st.ref !== undefined ? st.ref : refDefault, 'SOP-Nr.') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('gap', it.nr, 'verantwortlich', st.verantwortlich, 'Person/Rolle') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('gap', it.nr, 'notiz', st.notiz !== undefined ? st.notiz : notizDefault, 'Bemerkungen…', 'textarea') + '</td>' +
+          '</tr>';
+      });
+      if (!shown) return;
+      var b = computeBucket(sec.items.filter(function(it){
+        var kat = it.kategorie === 'optional' ? 'optional' : it.kategorie;
+        return (!fKat || kat === fKat) && anwendbarkeitFilterMatch(it.anwendbarkeit, fApp);
+      }), function(it) { return (STATE.gap[it.nr] || {}).status; });
+      html += '<div class="cluster-block"><div class="cluster-head"><span>' + esc(sec.section) + '</span>' +
+        '<span class="cluster-progress">' + b.vorhanden + '/' + b.total + ' vorhanden</span></div>' +
+        '<table class="data"><thead><tr>' +
+        '<th>Nr.</th><th>Anforderung (ISO 13485:2016)</th><th>Anwendbarkeit</th><th>Status</th><th>Referenz WigaSoft-Dok.</th><th>Verantwortlich</th><th>Bemerkungen</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    });
+
+    document.getElementById('gap-content').innerHTML = html || '<p class="hint-text">Keine Treffer.</p>';
+    document.getElementById('gap-count').textContent = count + ' von 92 Positionen';
+  }
+
+  // ---------- Normenreferenz ----------
+  function sopChipsHTML(sopnr) {
+    if (!sopnr || sopnr === '—') return '<span class="hint-text">—</span>';
+    var map = sopStatusMap();
+    var parts = String(sopnr).replace(/ff\.?/g, '').split(',');
+    var out = parts.map(function(p) {
+      p = p.trim();
+      if (!p) return '';
+      var m = p.match(/^\d+/);
+      var cls = 'sopnr-chip';
+      if (m && map[parseInt(m[0], 10)] === 'vorhanden') cls += '';
+      return '<span class="' + cls + '" title="SOP ' + esc(p) + '">' + esc(p) + '</span>';
+    }).filter(Boolean);
+    return '<span class="chip-list">' + out.join('') + '</span>';
+  }
+
+  function zuordnungFilterMatch(val, filter) {
+    if (!filter) return true;
+    if (filter === 'zugeordnet') return val === 'zugeordnet';
+    if (filter === 'teilweise') return val.indexOf('teilweise') >= 0;
+    if (filter === 'nz') return val === 'n.z.';
+    return true;
+  }
+
+  function renderNorm() {
+    var search = document.getElementById('norm-search').value.trim().toLowerCase();
+    var fRw = document.getElementById('norm-filter-regelwerk').value;
+    var fZu = document.getElementById('norm-filter-zuordnung').value;
+    var count = 0;
+    var html = '';
+
+    DATA.normSections.forEach(function(sec, si) {
+      var rows = '';
+      var shown = 0;
+      sec.items.forEach(function(it, ii) {
+        if (fRw && it.regelwerk !== fRw) return;
+        if (!zuordnungFilterMatch(it.zuordnung, fZu)) return;
+        if (search && (it.klausel + ' ' + it.kurz).toLowerCase().indexOf(search) === -1) return;
+        var key = si + '-' + ii;
+        var st = STATE.norm[key] || {};
+        shown++; count++;
+        rows += '<tr>' +
+          '<td class="nr-cell">' + esc(it.klausel) + '</td>' +
+          '<td class="doc-cell"><div class="doc-title">' + esc(it.kurz) + '</div>' +
+          (it.bemerkung ? '<div class="doc-meta">' + esc(it.bemerkung) + '</div>' : '') + '</td>' +
+          '<td>' + sopChipsHTML(it.sopnr) + '</td>' +
+          '<td>' + zuBadge(it.zuordnung) + '</td>' +
+          '<td style="text-align:center"><input type="checkbox" data-role="norm-check" data-id="' + key + '" ' + (st.geprueft ? 'checked' : '') + '></td>' +
+          '<td class="field-cell">' + fieldHTML('norm', key, 'kommentar', st.kommentar, 'Kommentar…', 'textarea') + '</td>' +
+          '</tr>';
+      });
+      if (!shown) return;
+      html += '<div class="cluster-block"><div class="cluster-head"><span>' + esc(sec.section) + '</span></div>' +
+        '<table class="data"><thead><tr>' +
+        '<th>Klausel</th><th>Kurzbeschreibung</th><th>SOP-Nr.</th><th>Zuordnung</th><th>Geprüft</th><th>Kommentar WigaSoft</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    });
+
+    document.getElementById('norm-content').innerHTML = html || '<p class="hint-text">Keine Treffer.</p>';
+    document.getElementById('norm-count').textContent = count + ' Klauseln';
+  }
+
+  // ---------- Phasenplan ----------
+  var PHASE_STATUS_OPTIONS = ['', 'offen', 'in Arbeit', 'erledigt'];
+  function phaseStatusSelectHTML(id, current) {
+    var opts = PHASE_STATUS_OPTIONS.map(function(o) {
+      var label = o === '' ? '— offen —' : o;
+      var sel = (o === (current || '') || (o==='offen' && !current)) ? '' : '';
+      sel = (o === (current || '')) ? ' selected' : '';
+      return '<option value="' + esc(o) + '"' + sel + '>' + esc(label) + '</option>';
+    }).join('');
+    return '<select class="status-select" data-role="phase-status" data-id="' + esc(id) + '">' + opts + '</select>';
+  }
+
+  function renderPhase() {
+    var search = document.getElementById('phase-search').value.trim().toLowerCase();
+    var count = 0;
+    var html = '';
+    var map = sopStatusMap();
+
+    DATA.waves.forEach(function(w, wi) {
+      var rows = '';
+      var shown = 0;
+      w.items.forEach(function(it, ii) {
+        if (search && (it.doc + ' ' + (it.begruendung||'')).toLowerCase().indexOf(search) === -1) return;
+        shown++; count++;
+        var key = wi + '-' + ii;
+        var st = STATE.phase[key] || {};
+        var isAction = it.sopnr === '—';
+        var chip = isAction ? '<span class="sopnr-chip action">AKTION</span>' : '<span class="sopnr-chip">SOP ' + it.sopnr + '</span>';
+        var liveStatus = '';
+        if (!isAction) {
+          var s = map[it.sopnr] || '';
+          liveStatus = '<div class="doc-meta">SOP-Status: <b>' + esc(statusLabel(s)) + '</b></div>';
+        }
+        rows += '<tr>' +
+          '<td>' + chip + '</td>' +
+          '<td class="doc-cell"><div class="doc-title">' + esc(it.doc) + '</div>' +
+          '<div class="doc-meta">' + esc(it.begruendung||'') + '</div>' + liveStatus + '</td>' +
+          '<td>' + phaseStatusSelectHTML(key, st.status) + '</td>' +
+          '<td class="field-cell">' + fieldHTML('phase', key, 'verantwortlich', st.verantwortlich, 'Person/Rolle') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('phase', key, 'start', st.start, '', 'date') + '</td>' +
+          '<td class="field-cell">' + fieldHTML('phase', key, 'ziel', st.ziel, '', 'date') + '</td>' +
+          '</tr>';
+      });
+      if (!shown) return;
+      var m = w.title.match(/^(Welle \d+) — ([^.]*\.)\s*(.*)$/);
+      var head = m ? m[1] + ' — ' + m[2] : w.title;
+      var rest = m ? m[3] : '';
+      html += '<div class="wave-block"><div class="wave-head"><h3>' + esc(head) + '</h3><p>' + esc(rest) + '</p></div>' +
+        '<table class="data"><thead><tr>' +
+        '<th>SOP</th><th>Dokument / Aktion</th><th>Status</th><th>Verantwortlich</th><th>Start</th><th>Ziel</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    });
+
+    document.getElementById('phase-content').innerHTML = html;
+    document.getElementById('phase-count').textContent = count + ' Positionen';
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderSop();
+    renderGap();
+    renderNorm();
+    renderPhase();
+  }
+
+  // ---------- Event delegation for edits ----------
+  document.addEventListener('change', function(e) {
+    var t = e.target;
+    var role = t.getAttribute('data-role');
+    if (!role) return;
+    var id = t.getAttribute('data-id');
+    if (role === 'status') {
+      STATE.sop[id] = STATE.sop[id] || {};
+      STATE.sop[id].status = t.value;
+      saveState(); renderAll();
+      return;
+    }
+    if (role === 'sop') {
+      STATE.sop[id] = STATE.sop[id] || {};
+      STATE.sop[id][t.getAttribute('data-key')] = t.value;
+      saveState();
+      if (t.getAttribute('data-key') !== 'notiz') renderDashboard();
+      return;
+    }
+    if (role === 'gap') {
+      STATE.gap[id] = STATE.gap[id] || {};
+      STATE.gap[id][t.getAttribute('data-key')] = t.value;
+      saveState();
+      return;
+    }
+    if (role === 'norm') {
+      STATE.norm[id] = STATE.norm[id] || {};
+      STATE.norm[id][t.getAttribute('data-key')] = t.value;
+      saveState();
+      return;
+    }
+    if (role === 'norm-check') {
+      STATE.norm[id] = STATE.norm[id] || {};
+      STATE.norm[id].geprueft = t.checked;
+      saveState();
+      return;
+    }
+    if (role === 'phase-status') {
+      STATE.phase[id] = STATE.phase[id] || {};
+      STATE.phase[id].status = t.value;
+      saveState();
+      return;
+    }
+    if (role === 'phase') {
+      STATE.phase[id] = STATE.phase[id] || {};
+      STATE.phase[id][t.getAttribute('data-key')] = t.value;
+      saveState();
+      return;
+    }
+  });
+
+  // status select needs its own class update on change (color), handled by re-render for sop/gap status.
+  // For gap status specifically:
+  document.addEventListener('change', function(e) {
+    var t = e.target;
+    if (t.getAttribute('data-role') !== 'status') return;
+    var id = t.getAttribute('data-id');
+    if (String(id).charAt(0) === 'g') {
+      var nr = id.substring(1);
+      STATE.gap[nr] = STATE.gap[nr] || {};
+      STATE.gap[nr].status = t.value;
+      saveState(); renderAll();
+    }
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll('nav.tabs .tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('nav.tabs .tab').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('main .panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  // ---------- Filter wiring ----------
+  ['sop-search','sop-filter-cluster','sop-filter-prio','sop-filter-status'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', renderSop);
+    document.getElementById(id).addEventListener('change', renderSop);
+  });
+  ['gap-search','gap-filter-kategorie','gap-filter-anwendbarkeit','gap-filter-status'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', renderGap);
+    document.getElementById(id).addEventListener('change', renderGap);
+  });
+  ['norm-search','norm-filter-regelwerk','norm-filter-zuordnung'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', renderNorm);
+    document.getElementById(id).addEventListener('change', renderNorm);
+  });
+  document.getElementById('phase-search').addEventListener('input', renderPhase);
+
+  // populate filter selects
+  populateSelectOptions(document.getElementById('sop-filter-cluster'), DATA.sopClusters.map(function(c){return c.cluster;}));
+  var regelwerke = [];
+  DATA.normSections.forEach(function(sec){ sec.items.forEach(function(it){ if (regelwerke.indexOf(it.regelwerk)===-1) regelwerke.push(it.regelwerk); }); });
+  populateSelectOptions(document.getElementById('norm-filter-regelwerk'), regelwerke);
+
+  // ---------- Export / Import / Reset ----------
+  document.getElementById('btn-export').addEventListener('click', function() {
+    var blob = new Blob([JSON.stringify(STATE, null, 1)], {type: 'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'wigasoft-qms-status-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('btn-import').addEventListener('click', function() {
+    document.getElementById('file-import').click();
+  });
+  document.getElementById('file-import').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var imported = JSON.parse(reader.result);
+        STATE = imported;
+        STATE.sop = STATE.sop || {};
+        STATE.gap = STATE.gap || {};
+        STATE.norm = STATE.norm || {};
+        STATE.phase = STATE.phase || {};
+        saveState();
+        renderAll();
+        alert('Import erfolgreich.');
+      } catch (err) {
+        alert('Import fehlgeschlagen: Datei ist kein gültiges JSON.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+  document.getElementById('btn-reset').addEventListener('click', function() {
+    if (!confirm('Alle lokal gespeicherten Status, Verantwortlichkeiten, Termine und Notizen unwiderruflich löschen?')) return;
+    STATE = { sop: {}, gap: {}, norm: {}, phase: {} };
+    saveState();
+    renderAll();
+  });
+  document.getElementById('btn-csv').addEventListener('click', function() {
+    var lines = [['Nr','Cluster','SOP/Dokument','Normbezug','Herkunft','Prio','Status','Verantwortlich','Zieltermin','Bemerkungen']];
+    DATA.sopClusters.forEach(function(c) {
+      c.items.forEach(function(it) {
+        var st = STATE.sop[it.nr] || {};
+        lines.push([it.nr, c.cluster, it.doc, it.norm, it.herkunft, it.prio, st.status||'', st.verantwortlich||'', st.ziel||'', st.notiz||'']);
+      });
+    });
+    var csv = lines.map(function(row) {
+      return row.map(function(cell) {
+        var s = String(cell === undefined || cell === null ? '' : cell).replace(/"/g, '""');
+        return '"' + s + '"';
+      }).join(';');
+    }).join('\r\n');
+    var blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'wigasoft-sop-zielliste.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
